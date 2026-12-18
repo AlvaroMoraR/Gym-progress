@@ -57,7 +57,7 @@ html{background:var(--bg)}body{background:transparent}
 <body>
 <div id="splash" role="status" aria-label="Cargando Gym Progress"><div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg></div><h1>Gym Progress</h1><p id="sphrase">Cada serie cuenta</p><div class="sbar"><i></i></div></div>
 <script>try{var P=['Cada serie cuenta','Hoy, mejor que ayer','Constancia antes que intensidad','Paso a paso, sin prisa','Tu mejor versión se entrena','La técnica primero, el peso después'];document.getElementById('sphrase').textContent=P[Math.floor(Math.random()*P.length)]}catch(e){}</script>
-<div class="ambient" aria-hidden="true"></div>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
 <style>
 #app{position:relative;z-index:1;max-width:560px;margin:0 auto;padding:calc(var(--sat) + 14px) 16px calc(var(--sab) + 96px)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:4px 0 18px}
@@ -119,7 +119,7 @@ nav#nav button{display:flex;flex-direction:column;align-items:center;gap:3px;pad
 nav#nav button svg{width:24px;height:24px}
 nav#nav button.on{color:var(--lime)}
 </style>
-<nav id="nav"><div>
+<nav id="nav"><div><span class="navind"></span>
 <button data-tab="home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Inicio</button>
 <button data-tab="train"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>Entrenar</button>
 <button data-tab="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M6 16l4-5 4 3 5-7"/></svg>Progreso</button>
@@ -272,6 +272,59 @@ input,select,textarea{border:0;background:var(--s2)}
 .stepper{border:0}
 .ghostl{border:0;background:var(--s2)}
 :root[data-gp=ajax]{--font:Roboto}:root[data-gp=aurora]{--font:Nunito}
+</style>
+<style>
+/* ---------- Glass & motion layer ---------- */
+.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden;opacity:1;background:none;animation:none;transform:translate3d(0,calc(var(--sy,0) * -.06px),0)}
+.ambient i{position:absolute;width:75vmax;height:75vmax;border-radius:50%;will-change:transform}
+.ambient i:nth-child(1){left:-30vmax;top:-30vmax;background:radial-gradient(circle,color-mix(in srgb,var(--lime) 38%,transparent) 0,transparent 62%);animation:b1 19s ease-in-out infinite alternate}
+.ambient i:nth-child(2){right:-35vmax;top:18vh;background:radial-gradient(circle,color-mix(in srgb,var(--blue) 30%,transparent) 0,transparent 60%);animation:b2 23s ease-in-out infinite alternate}
+.ambient i:nth-child(3){left:-10vmax;bottom:-40vmax;background:radial-gradient(circle,color-mix(in srgb,var(--lime2) 30%,#8a5cff 20%) 0,transparent 60%);animation:b3 27s ease-in-out infinite alternate}
+@keyframes b1{to{transform:translate(28vw,22vh) scale(1.15)}}
+@keyframes b2{to{transform:translate(-30vw,30vh) scale(.85)}}
+@keyframes b3{to{transform:translate(25vw,-28vh) scale(1.1)}}
+:root{--glass:color-mix(in srgb,var(--s1) 52%,transparent);--glass2:color-mix(in srgb,var(--s2) 55%,transparent);--edge:rgba(255,255,255,.09);--hi:rgba(255,255,255,.12)}
+.card,.goal,.sheet,.lb>div,#wo .stepper,.ghostl{background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 12px 32px rgba(0,0,0,.28)}
+.card .card,.goal{background:var(--glass2);box-shadow:inset 0 1px 0 var(--hi)}
+.hero{background:linear-gradient(145deg,color-mix(in srgb,var(--lime) 22%,transparent),var(--glass) 60%);position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.14) 50%,transparent 65%);transform:translateX(-120%);animation:shine 6s ease-in-out 1.5s infinite;pointer-events:none}
+@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.btn{background:var(--glass2);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi);transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .2s}
+.btn:active{transform:scale(.95)}
+.btn.pri{background:linear-gradient(180deg,color-mix(in srgb,var(--lime) 85%,#fff),var(--lime));border-color:transparent;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 26px color-mix(in srgb,var(--lime) 35%,transparent)}
+.btn.dan{background:color-mix(in srgb,var(--red) 18%,transparent)}
+input,select,textarea,.chip,.seg,.itile span,.chal .ico,.ib{background:var(--glass2);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:1px solid var(--edge)}
+.seg button.on{background:color-mix(in srgb,var(--ink) 14%,transparent);box-shadow:inset 0 1px 0 var(--hi)}
+.chip.on,.itile.on span{background:var(--lime);border-color:transparent}
+.itile span,.chip,.badge .bi{transition:transform .4s cubic-bezier(.34,1.56,.64,1),background .25s,color .25s}
+.itile.on span{transform:scale(1.08)}
+.badge{background:var(--glass2);border:1px solid var(--edge)}
+/* floating glass tab bar */
+nav#nav{left:12px;right:12px;bottom:calc(var(--sab) + 10px);padding:0;border-radius:30px;border:1px solid var(--edge);background:color-mix(in srgb,var(--s1) 55%,transparent);-webkit-backdrop-filter:blur(30px) saturate(180%);backdrop-filter:blur(30px) saturate(180%);box-shadow:inset 0 1px 0 var(--hi),0 16px 40px rgba(0,0,0,.45);max-width:536px;margin:0 auto}
+nav#nav div{position:relative;padding:6px}
+nav#nav button{position:relative;z-index:1;padding:8px 0 6px;transition:color .3s}
+nav#nav button svg{transition:transform .45s cubic-bezier(.34,1.56,.64,1)}
+nav#nav button.on svg{transform:translateY(-2px) scale(1.12)}
+.navind{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px) / 5);border-radius:24px;background:color-mix(in srgb,var(--lime) 16%,transparent);box-shadow:inset 0 1px 0 var(--hi);transition:transform .55s cubic-bezier(.34,1.4,.64,1);z-index:0}
+#app{padding-bottom:calc(var(--sab) + 110px)}
+.toast{bottom:calc(var(--sab) + 100px);background:color-mix(in srgb,var(--ink) 88%,transparent);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+/* sheets */
+.sheet-bg{background:rgba(0,0,0,.35);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sheet{background:color-mix(in srgb,var(--s1) 72%,transparent);border-radius:30px 30px 0 0;animation:sup .5s cubic-bezier(.34,1.3,.64,1)}
+/* workout over the living background */
+body.wo-open #app,body.wo-open nav#nav{visibility:hidden}
+#wo{background:transparent}
+.paused,#rest{background:color-mix(in srgb,var(--bg) 60%,transparent)!important;-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%)}
+.ring circle[data-tick=ring]{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--lime) 60%,transparent))}
+/* tab transitions + scroll reveal */
+.fade>*{animation:none}
+.pg-in{animation:pgin .5s cubic-bezier(.2,.9,.25,1) both}
+.pg-l{--dx:28px}.pg-r{--dx:-28px}
+@keyframes pgin{from{opacity:0;transform:translateX(var(--dx,0))}}
+.rv{opacity:0;transform:translateY(22px) scale(.97);transition:opacity .6s cubic-bezier(.2,.9,.25,1),transform .7s cubic-bezier(.2,.9,.25,1)}
+.rv.in{opacity:1;transform:none}
+button.row:active,.badge:active,.goal:active{transform:scale(.98);transition:transform .2s}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.ambient i{animation:none}}
 </style>
 <script>
 /* ===================== ENGINE (pure logic, no DOM) ===================== */
@@ -1228,16 +1281,31 @@ const TABS = {home:'inicio', train:'entrenar', progress:'progreso', library:'eje
 const BY_HASH = Object.fromEntries(Object.entries(TABS).map(([k, v]) => [v, k]));
 let tab = 'home';
 const sub = {progress:'logros', libQ:'', libG:'Todos', libE:'Todos', libD:0, calM:null, bodyRange:'sem', exSel:'chest_press'};
+const TAB_ORDER = ['home', 'train', 'progress', 'library', 'profile'];
+let pgDir = '';
 function go(t, push = true) {
+  const from = TAB_ORDER.indexOf(tab), to = TAB_ORDER.indexOf(t);
+  pgDir = to > from ? 'pg-l' : to < from ? 'pg-r' : '';
   tab = t;
+  const ind = $('.navind'); if (ind) ind.style.transform = `translateX(${to * 100}%)`;
   $$('#nav button').forEach(b => b.classList.toggle('on', b.dataset.tab === t));
   if (push) try { history.replaceState(null, '', '#' + TABS[t]); } catch { location.hash = TABS[t]; }
   render(); window.scrollTo(0, 0);
 }
+let revObs = null;
+function reveal(root) {
+  if (reduce() || !('IntersectionObserver' in window)) return;
+  revObs = revObs || new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } }), {rootMargin: '0px 0px -6% 0px'});
+  const items = $$('.fade > *', root);
+  items.forEach((el, i) => { const r = el.getBoundingClientRect(); el.classList.add('rv'); if (r.top < innerHeight) { el.style.transitionDelay = Math.min(i, 6) * 60 + 'ms'; requestAnimationFrame(() => requestAnimationFrame(() => el.classList.add('in'))); } else revObs.observe(el); });
+}
+let syRaf = 0;
+addEventListener('scroll', () => { if (syRaf) return; syRaf = requestAnimationFrame(() => { document.documentElement.style.setProperty('--sy', scrollY); syRaf = 0; }); }, {passive: true});
 function render() {
   const app = $('#app');
   const fn = {home: vHome, train: vTrain, progress: vProgress, library: vLibrary, profile: vProfile}[tab];
-  app.innerHTML = `<div class="fade">${fn()}</div>`;
+  app.innerHTML = `<div class="fade pg-in ${pgDir}">${fn()}</div>`; pgDir = '';
+  reveal(app);
   after[tab] && after[tab]();
   countUp(app);
 }
@@ -1425,12 +1493,12 @@ let prCache = {};
 function liveXp() { if (!A) return 0; const sets = A.log.reduce((a, l) => a + l.sets.filter(s => s.done).length, 0); const cm = Math.floor((A.cardio.accMs + (A.cardio.runStart ? (A.pausedAt || now()) - A.cardio.runStart : 0)) / 60000); return GM.sessionXp(sets, cm, A.log.filter(l => l.prHit).length, A.warmDone && A.coolDone); }
 function openWO() {
   prCache = G.records(S.sessions);
-  W().classList.remove('hidden'); document.body.style.overflow = 'hidden';
+  W().classList.remove('hidden'); document.body.style.overflow = 'hidden'; document.body.classList.add('wo-open');
   keepAwake(true);
   clearInterval(tick); tick = setInterval(onTick, 250);
   drawWO();
 }
-function closeWO() { W().classList.add('hidden'); W().innerHTML = ''; document.body.style.overflow = ''; clearInterval(tick); keepAwake(false); A = null; render(); }
+function closeWO() { W().classList.add('hidden'); W().innerHTML = ''; document.body.style.overflow = ''; document.body.classList.remove('wo-open'); clearInterval(tick); keepAwake(false); A = null; render(); }
 const units = () => 1 + A.log.reduce((a, l) => a + l.target.sets, 0) + 2;
 function doneUnits() { return (A.warmDone ? 1 : 0) + A.log.reduce((a, l) => a + (l.skipped || l.pain ? l.target.sets : l.sets.filter(s => s.done).length), 0) + (A.cardio.done ? 1 : 0) + (A.coolDone ? 1 : 0); }
 const elapsed = () => ((A.pausedAt || now()) - A.startedAt - A.pausedMs) / 1000;
@@ -2206,7 +2274,7 @@ const ACT = {
   // workout
   pause: pauseWO, resumeT,
   woMenu: () => sheet(`<h2>Entrenamiento</h2><div style="display:grid;gap:10px;margin-top:10px"><button class="btn block" data-act="minimize">Volver a la app (sigue en curso)</button><button class="btn block" data-act="finishNow">Terminar ahora y guardar</button><button class="btn dan block" data-act="discard">Descartar entrenamiento</button></div>`),
-  minimize: () => { closeSheet(); if (!A.pausedAt) pauseWO(); W().classList.add('hidden'); document.body.style.overflow = ''; clearInterval(tick); keepAwake(false); A = null; render(); },
+  minimize: () => { closeSheet(); if (!A.pausedAt) pauseWO(); W().classList.add('hidden'); document.body.style.overflow = ''; document.body.classList.remove('wo-open'); clearInterval(tick); keepAwake(false); A = null; render(); },
   finishNow: () => { closeSheet(); captureCardioInputs(); if (A.cardio.runStart) { A.cardio.accMs += now() - A.cardio.runStart; A.cardio.runStart = null; } if (A.cardio.accMs > 60000) A.cardio.done = true; if (A.pausedAt) { A.pausedMs += now() - A.pausedAt; A.pausedAt = null; } A.restEnd = null; A.phase = 'summary'; A.endAt = now(); save(); drawWO(); },
   discard: async () => { closeSheet(); if (!await confirmDlg('¿Descartar este entrenamiento? No se guardará nada.', 'Descartar', true)) return; S.active = null; save(true); closeWO(); },
   phaseGo: () => { unlockAudio(); A.phaseStart = now(); A._cur = 0; save(); drawWO(); },
