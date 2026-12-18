@@ -1313,7 +1313,12 @@ window.addEventListener('claude:export', e => { try { e.detail.setRows('#app', S
     <label class="f"><span>¿Cómo te llamas? (opcional)</span><input id="w-name" placeholder="Nombre" autocomplete="given-name"></label>
     <button class="btn pri xl block" data-act="welcomeOk">Empezar</button>`);
   }
-  if ('serviceWorker' in navigator && location.protocol === 'https:') try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch {}
+  if ('serviceWorker' in navigator && location.protocol === 'https:') try {
+    const had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register('sw.js').then(r => r.update()).catch(() => {});
+    let reloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (had && !reloaded && !S.active) { reloaded = true; location.reload(); } });
+  } catch {}
 })();
 ACT.welcomeOk = () => { const n = $('#w-name')?.value.trim(); if (n) S.profile.name = n.slice(0, 40); save(); closeSheet(); render(); };
 window.__GP = {get S() { return S; }, ACT, Store};

@@ -32,4 +32,4 @@ python3 -m http.server 8765 &    # sirve la app
 python3 tests/e2e.py             # pruebas end-to-end (Playwright + Chrome)
 ```
 
-Tras cambiar la app, sube el número de versión de la caché en `sw.js` para que los móviles descarguen la nueva.
+Tras cambiar la app, sube el número de versión de la caché en `sw.js` (const C) para que los móviles descarguen la nueva.
