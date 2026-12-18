@@ -126,7 +126,8 @@ const GOAL_TYPES = {
   sesiones:{n:'Sesiones', unit:'sesiones', icon:'bolt'},
   cardio:  {n:'Minutos de cardio', unit:'min', icon:'heart'},
   carga:   {n:'Carga en un ejercicio', unit:'kg', icon:'weight'},
-  racha:   {n:'Racha de semanas', unit:'semanas', icon:'flame'}
+  racha:   {n:'Racha de semanas', unit:'semanas', icon:'flame'},
+  fuerza:  {n:'Fuerza', unit:'%', icon:'bolt'}
 };
 function lastVal(body, key, until) { let v = null; for (const b of body) { if (b.date > until) break; if (b[key] != null) v = b[key]; } return v; }
 function goalState(g, sessions, body, until) {
@@ -143,6 +144,7 @@ function goalState(g, sessions, body, until) {
     cur = 0; for (const s of sessions) if (s.date <= until) for (const e of s.exercises || []) if (e.id === g.ex) for (const x of e.sets) if (x.done && x.w != null) cur = Math.max(cur, x.w);
     const span = g.target - (g.start || 0); pct = span > 0 ? (cur - (g.start || 0)) / span : cur >= g.target ? 1 : 0;
   } else if (g.type === 'racha') { cur = streakAt(sessions, until); pct = cur / g.target; }
+  else if (g.type === 'fuerza') { cur = Math.max(0, Math.round(GP.strength(sessions.filter(s => s.date <= until)).gain)); pct = cur / g.target; }
   return {cur, pct: Math.max(0, Math.min(1, pct)), done: pct >= 1};
 }
 function streakAt(sessions, t) {
@@ -240,6 +242,7 @@ function goalLabel(g) {
   const T = GOAL_TYPES[g.type];
   if (g.type === 'carga') return `${GP.EXM[g.ex]?.n || 'Ejercicio'} ${g.target} kg`;
   if (g.type === 'peso' || g.type === 'cintura') return `${T.n} ${String(+g.target.toFixed(1)).replace('.', ',')} ${T.unit}`;
+  if (g.type === 'fuerza') return `Fuerza +${g.target} %`;
   return `${g.target} ${T.unit}${g.type === 'racha' ? ' seguidas' : ''}`;
 }
 // XP for a session, for the in-workout counter (same formula as compute)

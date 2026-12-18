@@ -203,7 +203,7 @@ function programWeek(sessions, now) {
   if (prev !== null && cur - prev > 21*DAY) n = Math.max(0, n - 2);
   return n + 1;
 }
-const pweek = (prof, sessions, now) => programWeek(prof && prof.programReset ? sessions.filter(s => s.date >= prof.programReset) : sessions, now);
+const pweek = (prof, sessions, now) => programWeek(prof && prof.programReset ? sessions.filter(s => s.date >= prof.programReset) : sessions, now) + ((prof && prof.phaseOffset) || 0);
 const phaseFor = week => PHASES[Math.min(3, Math.floor((Math.max(1, week) - 1) / 2))];
 
 /* ---------- Fatigue / readiness ---------- */

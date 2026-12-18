@@ -1,6 +1,6 @@
 # BEAST MODE
 
-Entrenador personal adaptativo en forma de PWA: sesiones Full Body generadas según tiempo, energía, sueño y molestias; plan progresivo de 8 semanas; modo entrenamiento con temporizadores; índice de fuerza; seguimiento corporal; XP, niveles, retos semanales, metas e hitos. Temas Lima, AJAX y Rosa.
+Entrenador personal adaptativo en forma de PWA: sesiones Full Body generadas según tiempo, energía, sueño y molestias; plan progresivo de 8 semanas; modo entrenamiento con temporizadores; índice de fuerza; seguimiento corporal; XP, niveles, retos semanales, metas e hitos. Temas Verde, Rojo y Rosa.
 
 - 100 % local (IndexedDB), sin registro ni servidor.
 - Instalable: abre la web en Safari → Compartir → Añadir a pantalla de inicio.
@@ -19,6 +19,8 @@ Web: https://alvaromorar.github.io/Gym-progress/
 | `src/02-engine.js` | Motor: biblioteca de 47 ejercicios, generador de sesiones, progresión de cargas, índice de fuerza |
 | `src/025-game.js` | XP, niveles, retos, metas e hitos |
 | `src/03-app.js` | Interfaz, modo entrenamiento, almacenamiento |
+| `src/026-icons.js` | Iconos Tabler (MIT, https://tabler.io/icons) |
+| `src/ob.css` | Test inicial, selectores −/+ y tablas del plan |
 | `src/bear.svg` | Logo |
 | `tests/` | Pruebas del motor (Node) y end-to-end (Playwright) |
 
