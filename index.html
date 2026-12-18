@@ -235,6 +235,16 @@ nav#nav button.on{color:var(--lime)}
 .themec b{font-size:15px}.themec small{font-size:11px;line-height:1.25}
 .themec .tbtn{position:absolute;right:10px;top:10px;font-size:12px;font-weight:800;padding:3px 7px;border-radius:8px}
 .themec.on::after{content:"✓";position:absolute;right:10px;bottom:8px;font-weight:800;color:var(--lime)}
+.isec{font-size:13px;font-weight:700;color:var(--mut);margin:2px 0 8px}
+.itiles{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -2px 10px;scrollbar-width:none;scroll-snap-type:x proximity}
+.itiles::-webkit-scrollbar{display:none}
+.itile{flex:none;width:68px;display:flex;flex-direction:column;align-items:center;gap:5px;scroll-snap-align:start}
+.itile span{width:56px;height:56px;border-radius:18px;background:var(--s2);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--mut);transition:transform .15s,background .2s,color .2s}
+.itile small{font-size:11px;font-weight:600;color:var(--dim);white-space:nowrap;max-width:68px;overflow:hidden;text-overflow:ellipsis}
+.itile:active span{transform:scale(.92)}
+.itile.on span{background:var(--lime);border-color:var(--lime);color:var(--onlime);box-shadow:0 6px 20px color-mix(in srgb,var(--lime) 30%,transparent)}
+.itile.on small{color:var(--ink)}
+.alpha{font-size:13px;font-weight:800;color:var(--lime);padding:10px 0 2px!important;border-top:0!important}
 </style>
 <script>
 /* ===================== ENGINE (pure logic, no DOM) ===================== */
@@ -1764,18 +1774,56 @@ function shrink(file) {
 }
 
 /* ======================= LIBRARY ======================= */
-function vLibrary() {
-  const groups = ['Todos', ...new Set(G.EX.map(e => e.g))], eqs = ['Todos', ...Object.keys(G.EQ_LABEL)];
-  const q = sub.libQ.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-  const list = G.EX.filter(e => (sub.libG === 'Todos' || e.g === sub.libG) && (sub.libE === 'Todos' || e.e === sub.libE) && (!sub.libD || e.d === sub.libD) && (!q || (e.n + ' ' + e.m + ' ' + e.g).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q)));
-  return `<div class="top"><div><small>${G.EX.length} ejercicios</small><h1>Ejercicios</h1></div></div>
-  <input id="libQ" type="search" placeholder="Buscar ejercicio o músculo" value="${esc(sub.libQ)}" style="margin-bottom:12px">
-  <div class="chips" style="margin-bottom:8px">${groups.map(g => `<button class="chip ${sub.libG === g ? 'on' : ''}" data-act="libG" data-v="${esc(g)}">${esc(g)}</button>`).join('')}</div>
-  <div class="chips" style="margin-bottom:8px">${eqs.map(g => `<button class="chip ${sub.libE === g ? 'on' : ''}" data-act="libE" data-v="${g}">${g === 'Todos' ? 'Todo el material' : G.EQ_LABEL[g]}</button>`).join('')}</div>
-  <div class="chips" style="margin-bottom:14px">${[[0, 'Cualquier nivel'], [1, 'Básico'], [2, 'Intermedio']].map(([v, l]) => `<button class="chip ${sub.libD === v ? 'on' : ''}" data-act="libD" data-v="${v}">${l}</button>`).join('')}</div>
-  <div id="libList">${libList(list)}</div>`;
+const LIB_IC = {
+  Todos:'<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/>',
+  Pecho:'<path d="M4 7c3-2 6-2 8 0 2-2 5-2 8 0v5c-2 3-5 3-8 1-3 2-6 2-8-1z"/><path d="M12 7v6"/>',
+  Espalda:'<path d="M5 4h14l-3.5 16h-7z"/><path d="M12 6v12"/>',
+  Piernas:'<path d="M8 3v8l-2 10M16 3v8l2 10M8 11h8M8 3h8"/>',
+  Hombros:'<circle cx="12" cy="6" r="2.5"/><path d="M3 18c0-5 3-8 6-8h6c3 0 6 3 6 8"/>',
+  'Glúteos':'<path d="M4 7c0 7 3 11 8 11s8-4 8-11"/><path d="M12 9v9M4 7h16"/>',
+  Brazos:'<path d="M4 19h7c4 0 7-3 7-7V7l-3-3-2 3 2 2v3c-2 0-4 1-5 3H4"/>',
+  Core:'<rect x="7" y="3" width="10" height="18" rx="3"/><path d="M7 9h10M7 15h10M12 3v18"/>',
+  Cardio:'<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M6 12h3l1.5-2.5 2 4 1.5-1.5h4"/>',
+  maquina:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h8"/>',
+  polea:'<circle cx="12" cy="6" r="3"/><path d="M12 9v8M9 21h6l-1-4h-4z"/>',
+  mancuerna:'<path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/>',
+  peso:'<circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M7 11l5-2 5 2M9 21l3-6 3 6"/>',
+  cardio:'<path d="M3 12h4l2-5 4 10 2-5h6"/>',
+  d0:'<path d="M5 19V9M12 19V5M19 19V12"/>',
+  d1:'<path d="M6 19v-5"/><path d="M12 19V9M18 19V4" opacity=".25"/>',
+  d2:'<path d="M6 19v-5M12 19V9"/><path d="M18 19V4" opacity=".25"/>'
+};
+const libIco = (k, sz = 26) => `<svg viewBox="0 0 24 24" width="${sz}" height="${sz}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${LIB_IC[k] || LIB_IC.Todos}</svg>`;
+const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const byName = (a, b) => a.n.localeCompare(b.n, 'es', {sensitivity: 'base'});
+function libFiltered() {
+  const q = norm(sub.libQ.trim());
+  return G.EX.filter(e => (sub.libG === 'Todos' || e.g === sub.libG) && (sub.libE === 'Todos' || e.e === sub.libE) && (!sub.libD || e.d === sub.libD) && (!q || norm(e.n + ' ' + e.m + ' ' + e.g).includes(q))).sort(byName);
 }
-const libList = list => list.length ? `<div class="card"><div class="list">${list.map(e => `<button class="row between" style="width:100%;text-align:left" data-act="exInfo" data-id="${e.id}"><div class="row" style="gap:12px"><div style="width:58px;flex:none;background:var(--s2);border-radius:12px;padding:2px">${G.demoSVG(e.p)}</div><div><b style="font-size:15px">${esc(e.n)}</b><div class="note">${esc(e.g)} · ${esc(G.EQ_LABEL[e.e])} · ${G.DIFF[e.d]}</div></div></div>${I.chev.replace('<svg', '<svg width="18" height="18"')}</button>`).join('')}</div></div>` : '<div class="empty">Ningún ejercicio coincide.</div>';
+function vLibrary() {
+  const groups = ['Todos', ...[...new Set(G.EX.map(e => e.g))].sort((a, b) => a.localeCompare(b, 'es'))];
+  const eqs = ['Todos', ...Object.keys(G.EQ_LABEL).sort((a, b) => G.EQ_LABEL[a].localeCompare(G.EQ_LABEL[b], 'es'))];
+  const tile = (act, v, ico, label, on) => `<button class="itile ${on ? 'on' : ''}" data-act="${act}" data-v="${esc(v)}" aria-pressed="${on}" title="${esc(label)}"><span>${libIco(ico)}</span><small>${esc(label)}</small></button>`;
+  const all = [...G.EX].sort(byName);
+  return `<div class="top"><div><small>${G.EX.length} ejercicios · A–Z</small><h1>Ejercicios</h1></div></div>
+  <label class="f"><span>Ir a un ejercicio</span><select id="exPick"><option value="">Elige de la A a la Z…</option>${all.map(e => `<option value="${e.id}">${esc(e.n)}</option>`).join('')}</select></label>
+  <input id="libQ" type="search" placeholder="Buscar ejercicio o músculo" value="${esc(sub.libQ)}" style="margin-bottom:14px">
+  <div class="isec">Grupo muscular</div>
+  <div class="itiles">${groups.map(g => tile('libG', g, g, g, sub.libG === g)).join('')}</div>
+  <div class="isec">Material</div>
+  <div class="itiles">${eqs.map(g => tile('libE', g, g === 'Todos' ? 'Todos' : g, g === 'Todos' ? 'Todo' : G.EQ_LABEL[g], sub.libE === g)).join('')}</div>
+  <div class="isec">Nivel</div>
+  <div class="itiles">${[[0, 'd0', 'Todos'], [1, 'd1', 'Básico'], [2, 'd2', 'Intermedio']].map(([v, i, l]) => tile('libD', v, i, l, sub.libD === v)).join('')}</div>
+  <div id="libList">${libList(libFiltered())}</div>`;
+}
+const libList = list => {
+  if (!list.length) return '<div class="empty">Ningún ejercicio coincide.</div>';
+  let last = '';
+  return `<div class="note" style="margin:4px 0 8px">${list.length} ejercicio${list.length > 1 ? 's' : ''}</div><div class="card"><div class="list">${list.map(e => {
+    const L = norm(e.n[0]).toUpperCase(), head = L !== last ? (last = L, `<div class="alpha">${L}</div>`) : '';
+    return `${head}<button class="row between" style="width:100%;text-align:left" data-act="exInfo" data-id="${e.id}"><div class="row" style="gap:12px"><div style="width:58px;flex:none;background:var(--s2);border-radius:12px;padding:2px">${G.demoSVG(e.p)}</div><div><b style="font-size:15px">${esc(e.n)}</b><div class="note row" style="gap:6px;margin-top:2px"><span class="lime" style="display:inline-flex">${libIco(e.g, 15)}</span>${esc(e.g)} · <span style="display:inline-flex">${libIco(e.e, 15)}</span>${esc(G.EQ_LABEL[e.e])}</div></div></div>${I.chev.replace('<svg', '<svg width="18" height="18"')}</button>`;
+  }).join('')}</div></div>`;
+};
 function exSheet(id) {
   const e = G.EXM[id]; if (!e) return;
   const logs = G.exLogs(S.sessions, id), pr = G.records(S.sessions)[id];
@@ -2174,11 +2222,11 @@ document.addEventListener('click', e => {
 });
 $('#nav').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) go(b.dataset.tab); });
 document.addEventListener('input', e => {
-  if (e.target.id === 'libQ') { sub.libQ = e.target.value; const box = $('#libList'); if (box) { const q = sub.libQ.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); box.innerHTML = libList(G.EX.filter(x => (sub.libG === 'Todos' || x.g === sub.libG) && (sub.libE === 'Todos' || x.e === sub.libE) && (!sub.libD || x.d === sub.libD) && (!q || (x.n + ' ' + x.m + ' ' + x.g).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').includes(q)))); } }
+  if (e.target.id === 'libQ') { sub.libQ = e.target.value; const box = $('#libList'); if (box) box.innerHTML = libList(libFiltered()); }
   if (e.target.id === 's-notes' && A) A.notes = e.target.value;
   if (e.target.id?.startsWith('cd-') && A) captureCardioInputs();
 });
-document.addEventListener('change', e => { if (e.target.id === 'exSel') { sub.exSel = e.target.value; render(); } });
+document.addEventListener('change', e => { if (e.target.id === 'exSel') { sub.exSel = e.target.value; render(); } if (e.target.id === 'exPick' && e.target.value) { exSheet(e.target.value); e.target.value = ''; } });
 document.addEventListener('visibilitychange', () => { if (A) { A.lastTick = now(); save(true); if (!document.hidden) { onTick(); keepAwake(true); } } });
 window.addEventListener('pagehide', () => { if (S.active) S.active.lastTick = now(); save(true); });
 document.addEventListener('visibilitychange', () => { if (document.hidden) save(true); });
