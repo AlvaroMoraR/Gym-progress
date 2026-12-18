@@ -6,4 +6,4 @@ Entrenador personal adaptativo en forma de PWA: sesiones Full Body generadas seg
 - Instalable: abre la web en Safari → Compartir → Añadir a pantalla de inicio.
 - Exporta/importa tus datos desde Perfil.
 
-Web: https://alvaromorar.github.io/gym-progress/
+Web: https://alvaromorar.github.io/Gym-progress/
