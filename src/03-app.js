@@ -308,7 +308,7 @@ function vTrain() {
   return `
   <div class="top"><div><h1>Entrenar</h1></div></div>
   <button class="btn pri xl block" data-act="start" style="margin-bottom:10px">${I.play}Nuevo entrenamiento</button>
-  <button class="btn ghost block" data-act="startCardio" style="margin-bottom:16px">Solo cardio</button>
+  <div class="grid2" style="margin-bottom:16px"><button class="btn" data-act="startHome">${ti('home', 20)}En casa</button><button class="btn" data-act="startCardio">${ti('heartbeat', 20)}Solo cardio</button></div>
   <section class="card">
     <h3>Fase actual <span>semana ${Math.min(wkN, 8)}${wkN > 8 ? '+' : ''} de 8</span></h3>
     <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:12px">${Array.from({length: 8}, (_, i) => `<div style="height:8px;border-radius:9px;background:${i < wkN - 1 ? 'var(--lime)' : i === wkN - 1 ? 'var(--ink)' : 'var(--s3)'}"></div>`).join('')}</div>
@@ -336,14 +336,15 @@ function vTrain() {
 
 /* ---------- Check-in ---------- */
 let ck = null;
-function openCheckin(type = 'full') {
+function openCheckin(type = 'full', place) {
   if (S.active) { resumeWO(); return; }
-  ck = {type, minutes: S.profile.duration || 45, energy: 3, sleep: 3, soreness: 'ninguna', pain: false, painLevel: 3, zones: [...(S.profile.limits || [])]};
+  ck = {type, place: place || S.profile.lastPlace || 'gym', minutes: S.profile.duration || 45, energy: 3, sleep: 3, soreness: 'ninguna', pain: false, painLevel: 3, zones: [...(S.profile.limits || [])]};
   drawCheckin();
 }
 function drawCheckin() {
   const scale = (k, labels) => `<div class="grid3" style="grid-template-columns:repeat(5,1fr);gap:6px">${[1, 2, 3, 4, 5].map(v => `<button class="chip ${ck[k] === v ? 'on' : ''}" style="justify-content:center;flex-direction:column;min-height:54px;padding:4px;border-radius:12px" data-ck="${k}" data-v="${v}"><b style="font-size:16px">${v}</b><span style="font-size:10px;font-weight:600">${labels[v - 1]}</span></button>`).join('')}</div>`;
   sheet(`<h2>${ck.type === 'cardio' ? 'Sesión de cardio' : '¿Cómo llegas hoy?'}</h2><p class="note" style="margin:-2px 0 12px">${esc(phrase('start', Date.now() / 864e5 | 0))}</p>
+  <div class="seg" style="margin-bottom:14px">${[['gym', 'barbell', 'Gimnasio'], ['casa', 'home', 'En casa']].map(([v, i, l]) => `<button class="${ck.place === v ? 'on' : ''}" data-ck="place" data-v="${v}" style="display:flex;align-items:center;justify-content:center;gap:6px">${ti(i, 18)}${l}</button>`).join('')}</div>
   <label class="f"><span>Tiempo disponible</span><div class="seg">${[20, 30, 45, 60].map(m => `<button class="${ck.minutes === m ? 'on' : ''}" data-ck="minutes" data-v="${m}">${m} min</button>`).join('')}</div></label>
   <label class="f"><span>Nivel de energía</span>${scale('energy', ['Agotado', 'Bajo', 'Normal', 'Bueno', 'Genial'])}</label>
   <label class="f"><span>Calidad del sueño</span>${scale('sleep', ['Pésimo', 'Malo', 'Regular', 'Bueno', 'Excelente'])}</label>
@@ -358,7 +359,7 @@ function drawCheckin() {
       const k = b.dataset.ck, v = b.dataset.v;
       if (k === 'zone') ck.zones = ck.zones.includes(v) ? ck.zones.filter(z => z !== v) : [...ck.zones, v];
       else if (k === 'pain') ck.pain = v === '1';
-      else if (k === 'soreness') ck.soreness = v;
+      else if (k === 'soreness' || k === 'place') ck[k] = v;
       else ck[k] = +v;
       const st = el.scrollTop; drawCheckin(); $('.sheet').scrollTop = st;
     });
@@ -370,6 +371,7 @@ function drawCheckin() {
 let plan = null;
 function buildPlan() {
   const check = {...ck, zones: ck.pain ? ck.zones : []};
+  S.profile.lastPlace = ck.place; save();
   plan = G.build(S.profile, S.sessions, check, now());
   if (ck.type === 'cardio') { // cardio-only: give strength time to cardio
     plan.exercises = []; plan.cardio.min = plan.minutes - plan.split.warm - plan.split.cool;
@@ -387,7 +389,7 @@ function drawPlan() {
   }).join('');
   const sp = p.split;
   const tot = sp.warm + (p.exercises.length ? sp.strength : 0) + sp.cardio + sp.cool;
-  sheet(`<h2>${p.type === 'cardio' ? 'Cardio' : 'Full Body'} · ${p.minutes} min</h2>
+  sheet(`<h2>${p.type === 'cardio' ? 'Cardio' : p.place === 'casa' ? 'Calistenia' : 'Full Body'} · ${p.minutes} min</h2>
   <div class="row wrap" style="gap:6px;margin-bottom:12px"><span class="pill l">${esc(p.phaseName)}</span><span class="pill ${p.readiness.level === 'baja' ? 'r' : p.readiness.level === 'alta' ? 'l' : ''}">Preparación ${p.readiness.level}</span><span class="pill">Fatiga ${p.fatigue}</span></div>
   ${p.msgs.map(m => `<div class="card" style="background:#241d0c;border-color:#4a3a12;padding:12px;font-size:14px;display:flex;gap:10px"><span class="amb" style="flex:none;width:20px">${I.alert}</span><span>${esc(m)}</span></div>`).join('')}
   <div style="display:flex;height:12px;border-radius:9px;overflow:hidden;gap:2px;margin:6px 0 8px">${[['warm', '#5ac8fa'], ['strength', 'var(--lime)'], ['cardio', '#ffb627'], ['cool', '#9b9ba2']].filter(([k]) => k !== 'strength' || p.exercises.length).map(([k, c]) => `<i style="flex:${sp[k]};background:${c}"></i>`).join('')}</div>
@@ -511,11 +513,11 @@ function woCardio() {
   const c = A.cardio, ms = c.accMs + (c.runStart ? (A.pausedAt || now()) - c.runStart : 0), tgt = A.plan.cardio.min * 60;
   const inp = (k, lab, unit) => { const cfg = {dist: [0.1, 0, 60, 2, c.dist != null ? (U.lb ? c.dist / 1.60934 : c.dist) : ''], speed: [0.5, 0, 30, 1, c.speed != null ? (U.lb ? c.speed / 1.60934 : c.speed) : ''], res: [1, 0, 30, 0, c.res ?? '']}[k]; return `<label class="f" style="margin:0"><span>${lab}</span>${nstep('cd-' + k, cfg[4], {step: cfg[0], min: cfg[1], max: cfg[2], dec: cfg[3], unit, start: k === 'speed' ? (c.machine === 'treadmill' ? 5.5 : 20) : k === 'res' ? (c.machine === 'treadmill' ? 3 : 5) : 0})}</label>`; };
   return [`<div class="phase">Cardio · ${A.plan.cardio.min} min · ${esc(A.plan.cardio.mode)}</div>
-    <div class="chips" style="margin:6px 0 10px">${G.CARDIO.map(m => `<button class="chip ${c.machine === m ? 'on' : ''}" data-act="cMachine" data-v="${m}">${esc(G.EXM[m].n)}</button>`).join('')}</div>
+    <div class="chips" style="margin:6px 0 10px">${(A.plan.cardio.options || G.CARDIO).map(m => `<button class="chip ${c.machine === m ? 'on' : ''}" data-act="cMachine" data-v="${m}">${esc(G.EXM[m].n)}</button>`).join('')}</div>
     <p class="note" style="margin:0 0 6px">${esc(A.plan.cardio.guide)}</p>
     <div class="big" style="text-align:center;margin:12px 0 2px" data-tick="cardio">${mmss(ms / 1000)}</div>
     <div class="bar" style="margin:6px 0 14px"><i data-tick="cbar" style="width:${Math.min(100, ms / 10 / tgt)}%"></i></div>
-    <div class="cdgrid">${inp('dist', 'Distancia', U.du())}${inp('speed', 'Velocidad', U.lb ? 'mph' : 'km/h')}${inp('res', c.machine === 'treadmill' ? 'Inclinación' : 'Nivel', c.machine === 'treadmill' ? '%' : '')}</div>
+    ${c.machine === 'high_knees' ? '' : `<div class="cdgrid">${inp('dist', 'Distancia', U.du())}${inp('speed', 'Velocidad', U.lb ? 'mph' : 'km/h')}${c.machine === 'walk_out' ? '' : inp('res', c.machine === 'treadmill' ? 'Inclinación' : 'Nivel', c.machine === 'treadmill' ? '%' : '')}</div>`}
     <label class="f"><span>Esfuerzo percibido (1–10)</span><div class="chips">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(v => `<button class="chip ${c.rpe === v ? 'on' : ''}" style="min-width:44px;justify-content:center" data-act="cRpe" data-v="${v}">${v}</button>`).join('')}</div></label>`,
   `<button class="btn ${c.runStart ? '' : 'pri'} xl block" data-act="cRun">${c.runStart ? I.pause + 'Parar cronómetro' : I.play + (ms ? 'Continuar' : 'Iniciar cardio')}</button>
    <div class="grid2"><button class="btn" data-act="cSkip">Omitir cardio</button><button class="btn ${c.runStart ? 'pri' : ''}" data-act="cDone">${I.check}Terminar cardio</button></div>`];
@@ -541,7 +543,7 @@ function toSession(preview) {
     return {id: l.id, from: l.from || null, acc: !!l.acc, action: l.action, target: l.target, sets: l.sets.map(s => ({w: s.w, r: s.r, done: !!s.done})), rpe: l.rpe ?? (anyDone ? 7 : null), pain: l.pain, skipped: l.skipped || !anyDone};
   });
   const c = A.cardio, cm = Math.round(c.accMs / 60000);
-  return {id: A.id || (A.id = uid()), date: A.startedAt, end, dur: Math.max(1, (end - A.startedAt - A.pausedMs) / 60000), planned: A.plan.minutes, type: A.plan.type || 'full',
+  return {id: A.id || (A.id = uid()), date: A.startedAt, end, dur: Math.max(1, (end - A.startedAt - A.pausedMs) / 60000), planned: A.plan.minutes, type: A.plan.type || (A.plan.place === 'casa' ? 'casa' : 'full'),
     phase: A.plan.phase, week: A.plan.week, check: A.check, readiness: A.plan.readiness.level, exercises,
     cardio: c.done && cm > 0 ? {machine: c.machine, min: cm, dist: c.dist, speed: c.speed, res: c.res, rpe: c.rpe} : null,
     warm: A.warmDone, cool: A.coolDone, rpe: A.rpe || null, notes: A.notes};
@@ -721,7 +723,7 @@ function vHistory() {
   <div class="note" style="margin-top:10px">${inMonth.length} entrenamientos · ${Math.round(inMonth.reduce((a, s) => a + s.dur, 0))} min este mes</div></section>
   <section class="card"><h3>Sesiones del mes</h3>${inMonth.length ? `<div class="list">${inMonth.map(sessRow).join('')}</div>` : '<div class="empty">Sin entrenamientos este mes.</div>'}</section>`;
 }
-const sessRow = s => `<button class="row between" style="width:100%;text-align:left" data-act="sess" data-id="${s.id}"><div><b style="font-size:14px;text-transform:capitalize">${fdate(s.date, {weekday:'long', day:'numeric', month:'short'})}</b><div class="note">${s.type === 'cardio' ? 'Cardio' : 'Full Body'} · ${Math.round(s.dur)} min · ${s.exercises.filter(e => !e.skipped).length} ejercicios${s.cardio ? ' · cardio ' + s.cardio.min + '′' : ''}${s.rpe ? ' · esfuerzo ' + s.rpe : ''}</div></div>${I.chev.replace('<svg', '<svg width="18" height="18"')}</button>`;
+const sessRow = s => `<button class="row between" style="width:100%;text-align:left" data-act="sess" data-id="${s.id}"><div><b style="font-size:14px;text-transform:capitalize">${fdate(s.date, {weekday:'long', day:'numeric', month:'short'})}</b><div class="note">${s.type === 'cardio' ? 'Cardio' : s.type === 'casa' ? 'Calistenia' : 'Full Body'} · ${Math.round(s.dur)} min · ${s.exercises.filter(e => !e.skipped).length} ejercicios${s.cardio ? ' · cardio ' + s.cardio.min + '′' : ''}${s.rpe ? ' · esfuerzo ' + s.rpe : ''}</div></div>${I.chev.replace('<svg', '<svg width="18" height="18"')}</button>`;
 function sessSheet(id) {
   const s = S.sessions.find(x => x.id === id); if (!s) return;
   sheet(`<h2 style="text-transform:capitalize">${fdate(s.date, {weekday:'long', day:'numeric', month:'long'})}</h2>
@@ -1005,6 +1007,32 @@ function chime(kind = 'up') {
   } catch {}
   if (S.profile.vibrate && navigator.vibrate) try { navigator.vibrate([40, 40, 80]); } catch {}
 }
+function roar() {
+  if (S.profile.vibrate && navigator.vibrate) try { navigator.vibrate([70, 40, 140, 40, 260]); } catch {}
+  if (!S.profile.sound) return;
+  unlockAudio(); if (!actx) return;
+  try {
+    const t = actx.currentTime, dur = 1.5, out = actx.createGain();
+    out.gain.setValueAtTime(0.0001, t); out.gain.exponentialRampToValueAtTime(0.9, t + 0.12); out.gain.setValueAtTime(0.9, t + 0.7); out.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    const comp = actx.createDynamicsCompressor(); out.connect(comp).connect(actx.destination);
+    // throaty growl: detuned saws through a distortion curve, pitch rising then falling
+    const shaper = actx.createWaveShaper(), curve = new Float32Array(1024);
+    for (let i = 0; i < 1024; i++) { const x = i / 512 - 1; curve[i] = Math.tanh(4 * x); }
+    shaper.curve = curve;
+    const lp = actx.createBiquadFilter(); lp.type = 'lowpass'; lp.Q.value = 6;
+    lp.frequency.setValueAtTime(250, t); lp.frequency.linearRampToValueAtTime(1300, t + 0.35); lp.frequency.exponentialRampToValueAtTime(200, t + dur);
+    shaper.connect(lp).connect(out);
+    [0, 7, -5].forEach(det => { const o = actx.createOscillator(); o.type = 'sawtooth'; o.detune.value = det * 10; o.frequency.setValueAtTime(70, t); o.frequency.linearRampToValueAtTime(115, t + 0.3); o.frequency.exponentialRampToValueAtTime(52, t + dur);
+      const lfo = actx.createOscillator(), lg = actx.createGain(); lfo.frequency.value = 28; lg.gain.value = 9; lfo.connect(lg).connect(o.frequency); lfo.start(t); lfo.stop(t + dur);
+      o.connect(shaper); o.start(t); o.stop(t + dur); });
+    // breath noise
+    const nb = actx.createBuffer(1, actx.sampleRate * dur, actx.sampleRate), d = nb.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    const ns = actx.createBufferSource(), bp = actx.createBiquadFilter(), ng = actx.createGain();
+    ns.buffer = nb; bp.type = 'bandpass'; bp.frequency.setValueAtTime(500, t); bp.frequency.linearRampToValueAtTime(1100, t + 0.4); bp.frequency.exponentialRampToValueAtTime(300, t + dur); bp.Q.value = 0.8; ng.gain.value = 0.35;
+    ns.connect(bp).connect(ng).connect(out); ns.start(t); ns.stop(t + dur);
+  } catch {}
+}
 function floatXp(txt, anchor) {
   if (reduce()) return;
   const r = anchor ? anchor.getBoundingClientRect() : {left: innerWidth / 2, top: innerHeight / 2, width: 0};
@@ -1172,7 +1200,7 @@ function celebrateDiff(xpBefore, title, quiet) {
   const chs = nch.map(k => { const [w, i] = k.split(':'); return GM.challengesFor(+w, S.sessions, S.profile)[+i]; }).filter(Boolean);
   setTimeout(() => {
     sheet(`<div class="celebrate">
-      <div class="phase" style="text-align:center">${esc(title || (lvUp ? '¡Subes de nivel!' : '¡Logro desbloqueado!'))}</div>
+      ${lvUp ? `<div class="roar"><i></i><i></i><i></i>${logoImg()}</div><div class="phase" style="text-align:center">¡Subes de nivel!</div>` : `<div class="phase" style="text-align:center">${esc(title || '¡Logro desbloqueado!')}</div>`}
       ${gain ? `<div class="xpbig">+<span data-count="${gain}" data-dur="1200">0</span> XP</div>` : ''}
       <div class="row" style="gap:14px;align-items:center;margin:8px 0 16px">
         <div class="lvl ${lvUp ? 'up' : ''}">${g.lv.level}</div>
@@ -1185,7 +1213,7 @@ function celebrateDiff(xpBefore, title, quiet) {
       countUp(el);
       requestAnimationFrame(() => setTimeout(() => { const b = $('#cel-bar'); if (b) b.style.width = g.lv.pct * 100 + '%'; }, 250));
     });
-    confetti(lvUp || nb.length || ngoals.length ? 180 : 90); chime(lvUp ? 'up' : 'pr');
+    confetti(lvUp ? 220 : nb.length || ngoals.length ? 180 : 90); if (lvUp) setTimeout(roar, 150); else chime('pr');
   }, 350);
 }
 
@@ -1327,7 +1355,7 @@ const ACT = {
   }, addGoal: () => { gf = null; goalSheet(); }, saveGoal, suggestGoals, badge: b => badgeSheet(b.dataset.id), closeSheet,
   delGoal: async b => { if (!await confirmDlg('¿Eliminar esta meta?', 'Eliminar', true)) return; S.profile.goals = S.profile.goals.filter(x => x.id !== b.dataset.id); save(true); render(); },
   obNext: () => { if (ob.step < OB_STEPS - 1) { ob.step++; drawTest(); } }, obBack: () => { if (ob.step) { ob.step--; drawTest(); } }, obClose: closeTest, obDone: obFinish, retest: openTest,
-  start: () => openCheckin('full'), startCardio: () => openCheckin('cardio'),
+  start: () => openCheckin('full'), startHome: () => openCheckin('full', 'casa'), startCardio: () => openCheckin('cardio'),
   buildPlan, reCheck: drawCheckin, go: startWO, resume: resumeWO,
   exInfo: b => exSheet(b.dataset.id),
   addBody: () => bodySheet(), editBody: b => bodySheet(b.dataset.id),

@@ -16,7 +16,7 @@ Web: https://alvaromorar.github.io/Gym-progress/
 | `manifest.json`, `sw.js`, `icon-*.png` | PWA: manifest, service worker offline, iconos |
 | `src/01-head.html` | HTML base, estilos de base, pantalla de carga |
 | `src/fx.css`, `src/glass.css`, `src/type.css` | Animaciones, estilo glass, tipografía fluida |
-| `src/02-engine.js` | Motor: biblioteca de 47 ejercicios, generador de sesiones, progresión de cargas, índice de fuerza |
+| `src/02-engine.js` | Motor: biblioteca de 61 ejercicios (incluye calistenia en casa), generador de sesiones, progresión de cargas, índice de fuerza |
 | `src/025-game.js` | XP, niveles, retos, metas e hitos |
 | `src/03-app.js` | Interfaz, modo entrenamiento, almacenamiento |
 | `src/026-icons.js` | Iconos Tabler (MIT, https://tabler.io/icons) |

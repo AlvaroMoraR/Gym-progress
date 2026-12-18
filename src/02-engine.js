@@ -24,13 +24,13 @@ const EX = [
  {id:'leg_curl',n:'Curl femoral sentado',g:'Piernas',m:'Isquiotibiales, gemelos',e:'maquina',d:1,p:'legcurl',k:'reps',z:['rodilla'],
   t:['Alinea la rodilla con el eje de la máquina.','Fija los muslos con el rodillo superior.','Flexiona las rodillas llevando los talones hacia abajo y atrás.','Vuelve despacio sin dejar caer el peso.'],
   x:['Rodilla desalineada con el eje.','Levantar la cadera del asiento.','Soltar el peso de golpe al volver.'],alt:['lying_leg_curl','glute_bridge','rdl_db']},
- {id:'plank',n:'Plancha abdominal',g:'Core',m:'Recto y transverso abdominal, oblicuos, glúteos',e:'peso',d:1,p:'plank',k:'time',z:['lumbar','hombro'],
+ {id:'plank',h:1,n:'Plancha abdominal',g:'Core',m:'Recto y transverso abdominal, oblicuos, glúteos',e:'peso',d:1,p:'plank',k:'time',z:['lumbar','hombro'],
   t:['Antebrazos en el suelo, codos bajo los hombros.','Cuerpo en línea recta de cabeza a talones.','Aprieta glúteos y abdomen como si fueras a recibir un golpe.','Respira de forma continua; no aguantes el aire.'],
   x:['Cadera caída (carga la zona lumbar).','Cadera demasiado alta.','Mirar al frente forzando el cuello.','Contener la respiración.'],alt:['knee_plank','dead_bug','pallof']},
 
  {id:'db_bench',n:'Press de banca con mancuernas',g:'Pecho',m:'Pectoral, tríceps, deltoides anterior',e:'mancuerna',d:2,p:'press',k:'reps',z:['hombro','codo'],
   t:['Túmbate con los pies firmes en el suelo.','Codos a unos 45° del tronco.','Baja las mancuernas hasta los lados del pecho.','Empuja hacia arriba juntándolas ligeramente.'],x:['Codos muy abiertos a 90°.','Rebotar abajo.','Despegar los glúteos del banco.'],alt:['chest_press','cable_press','pushup_incline']},
- {id:'pushup_incline',n:'Flexiones inclinadas',g:'Pecho',m:'Pectoral, tríceps, core',e:'peso',d:1,p:'pushup',k:'reps',z:['hombro','codo','muneca'],
+ {id:'pushup_incline',h:1,n:'Flexiones inclinadas',g:'Pecho',m:'Pectoral, tríceps, core',e:'peso',d:1,p:'pushup',k:'reps',z:['hombro','codo','muneca'],
   t:['Manos en un banco o barra a la altura de la cadera.','Cuerpo recto, abdomen firme.','Baja el pecho hacia el apoyo con codos a 45°.','Empuja hasta extender los brazos.'],x:['Cadera hundida.','Cabeza adelantada.','Recorrido corto.'],alt:['chest_press','db_bench']},
  {id:'cable_press',n:'Press de pecho en polea',g:'Pecho',m:'Pectoral, tríceps, core',e:'polea',d:2,p:'press',k:'reps',z:['hombro'],
   t:['Poleas a la altura del pecho, un pie adelantado.','Empuja al frente juntando las manos.','Vuelve controlando sin que los codos pasen muy atrás.'],x:['Girar el tronco.','Abrir demasiado los brazos al volver.'],alt:['chest_press','db_bench']},
@@ -51,7 +51,7 @@ const EX = [
 
  {id:'goblet_squat',n:'Sentadilla goblet',g:'Piernas',m:'Cuádriceps, glúteos, core',e:'mancuerna',d:2,p:'squat',k:'reps',z:['rodilla','lumbar','cadera'],
   t:['Sujeta la mancuerna contra el pecho.','Pies a la anchura de los hombros, puntas algo abiertas.','Baja sentándote entre las piernas con el pecho alto.','Sube empujando con todo el pie.'],x:['Talones que se levantan.','Rodillas hacia dentro.','Espalda redondeada.'],alt:['leg_press','box_squat']},
- {id:'box_squat',n:'Sentadilla a banco',g:'Piernas',m:'Cuádriceps, glúteos',e:'peso',d:1,p:'squat',k:'reps',z:['rodilla','cadera'],
+ {id:'box_squat',h:1,n:'Sentadilla a banco',g:'Piernas',m:'Cuádriceps, glúteos',e:'peso',d:1,p:'squat',k:'reps',z:['rodilla','cadera'],
   t:['Banco detrás a la altura de las rodillas.','Baja hasta rozar el banco sin dejarte caer.','Sube empujando con los talones.'],x:['Dejarse caer en el banco.','Inclinar en exceso el tronco.'],alt:['goblet_squat','leg_press']},
  {id:'hack_squat',n:'Sentadilla hack en máquina',g:'Piernas',m:'Cuádriceps, glúteos',e:'maquina',d:2,p:'squat',k:'reps',z:['rodilla','lumbar'],
   t:['Espalda y hombros contra el respaldo.','Baja controlando hasta 90° de rodilla.','Empuja sin bloquear.'],x:['Despegar la cadera.','Bajar más de lo que permite tu movilidad.'],alt:['leg_press','goblet_squat']},
@@ -59,7 +59,7 @@ const EX = [
   t:['Rodilla alineada con el eje.','Extiende las piernas sin bloquear de golpe.','Baja despacio.'],x:['Patear con impulso.','Levantar la cadera.'],alt:['leg_press','goblet_squat']},
  {id:'lying_leg_curl',n:'Curl femoral tumbado',g:'Piernas',m:'Isquiotibiales',e:'maquina',d:1,p:'lyingcurl',k:'reps',z:['rodilla','lumbar'],
   t:['Túmbate boca abajo con el rodillo sobre los tobillos.','Flexiona llevando talones a glúteos.','Baja controlando.'],x:['Levantar la cadera del banco.','Soltar de golpe.'],alt:['leg_curl','glute_bridge']},
- {id:'glute_bridge',n:'Puente de glúteos',g:'Glúteos',m:'Glúteo mayor, isquiotibiales, core',e:'peso',d:1,p:'bridge',k:'reps',z:[],
+ {id:'glute_bridge',h:1,n:'Puente de glúteos',g:'Glúteos',m:'Glúteo mayor, isquiotibiales, core',e:'peso',d:1,p:'bridge',k:'reps',z:[],
   t:['Boca arriba, rodillas flexionadas, pies apoyados.','Eleva la cadera apretando glúteos.','Mantén 1 s arriba y baja despacio.'],x:['Arquear la zona lumbar en lugar de usar glúteo.','Pies demasiado lejos.'],alt:['hip_thrust_machine','leg_curl']},
  {id:'hip_thrust_machine',n:'Hip thrust en máquina',g:'Glúteos',m:'Glúteo mayor, isquiotibiales',e:'maquina',d:2,p:'bridge',k:'reps',z:['lumbar'],
   t:['Espalda alta en el respaldo, cinturón sobre la cadera.','Empuja la cadera hasta alinear tronco y muslos.','Baja controlando.'],x:['Hiperextender la lumbar arriba.','Mirar al techo forzando el cuello.'],alt:['glute_bridge']},
@@ -67,7 +67,7 @@ const EX = [
   t:['De pie con mancuernas delante de los muslos.','Lleva la cadera atrás con rodillas algo flexionadas.','Baja por los muslos hasta notar tensión en isquios.','Sube apretando glúteos con la espalda neutra.'],x:['Redondear la espalda.','Doblar mucho las rodillas (se vuelve sentadilla).'],alt:['leg_curl','glute_bridge']},
  {id:'split_squat',n:'Zancada estática',g:'Piernas',m:'Cuádriceps, glúteos',e:'mancuerna',d:2,p:'lunge',k:'reps',z:['rodilla','cadera'],
   t:['Un pie delante y otro detrás, a buena distancia.','Baja la rodilla trasera hacia el suelo.','Sube empujando con el pie delantero.'],x:['Rodilla delantera hacia dentro.','Paso demasiado corto.'],alt:['step_up','leg_press']},
- {id:'step_up',n:'Subida al cajón',g:'Piernas',m:'Cuádriceps, glúteos',e:'peso',d:1,p:'lunge',k:'reps',z:['rodilla'],
+ {id:'step_up',h:1,n:'Subida al cajón',g:'Piernas',m:'Cuádriceps, glúteos',e:'peso',d:1,p:'lunge',k:'reps',z:['rodilla'],
   t:['Cajón bajo (30–40 cm).','Apoya todo el pie y sube empujando con esa pierna.','Baja despacio.'],x:['Impulsarse con la pierna de abajo.','Cajón demasiado alto.'],alt:['split_squat','leg_press']},
  {id:'calf_raise',n:'Elevación de gemelos en máquina',g:'Piernas',m:'Gemelos, sóleo',e:'maquina',d:1,p:'calf',k:'reps',z:[],
   t:['Puntas en el borde, talones libres.','Sube lo máximo posible y mantén 1 s.','Baja hasta estirar.'],x:['Rebotar abajo.','Recorrido corto.'],alt:['step_up']},
@@ -87,23 +87,51 @@ const EX = [
  {id:'overhead_triceps',n:'Extensión de tríceps sobre la cabeza',g:'Brazos',m:'Tríceps (porción larga)',e:'mancuerna',d:2,p:'ohext',k:'reps',z:['codo','hombro'],
   t:['Sentado, mancuerna con ambas manos sobre la cabeza.','Baja detrás de la cabeza flexionando los codos.','Extiende sin abrir los codos.'],x:['Codos muy abiertos.','Arquear la espalda.'],alt:['triceps_pushdown']},
 
- {id:'knee_plank',n:'Plancha con rodillas apoyadas',g:'Core',m:'Transverso y recto abdominal',e:'peso',d:1,p:'plank',k:'time',z:['hombro'],
+ {id:'knee_plank',h:1,n:'Plancha con rodillas apoyadas',g:'Core',m:'Transverso y recto abdominal',e:'peso',d:1,p:'plank',k:'time',z:['hombro'],
   t:['Antebrazos y rodillas en el suelo.','Línea recta de cabeza a rodillas.','Aprieta abdomen y glúteos.'],x:['Cadera alta.','Contener la respiración.'],alt:['plank','dead_bug']},
- {id:'dead_bug',n:'Dead bug',g:'Core',m:'Transverso abdominal, recto abdominal',e:'peso',d:1,p:'deadbug',k:'reps',z:[],
+ {id:'dead_bug',h:1,n:'Dead bug',g:'Core',m:'Transverso abdominal, recto abdominal',e:'peso',d:1,p:'deadbug',k:'reps',z:[],
   t:['Boca arriba, brazos al techo y rodillas a 90°.','Zona lumbar pegada al suelo.','Extiende brazo y pierna contrarios despacio.','Vuelve y cambia de lado.'],x:['Despegar la lumbar.','Ir rápido.'],alt:['plank','pallof']},
  {id:'pallof',n:'Press Pallof en polea',g:'Core',m:'Oblicuos, transverso abdominal',e:'polea',d:1,p:'press',k:'reps',z:[],
   t:['De lado a la polea a la altura del pecho.','Empuja las manos al frente sin dejar que te gire.','Mantén 2 s y vuelve.'],x:['Rotar el tronco.','Peso excesivo.'],alt:['dead_bug','plank']},
  {id:'crunch_machine',n:'Crunch en máquina',g:'Core',m:'Recto abdominal',e:'maquina',d:1,p:'crunch',k:'reps',z:['lumbar','cuello'],
   t:['Ajusta el asiento y sujeta las asas.','Enrolla el tronco llevando el pecho a la pelvis.','Vuelve despacio.'],x:['Tirar con los brazos.','Usar demasiado peso.'],alt:['dead_bug']},
- {id:'bird_dog',n:'Bird dog',g:'Core',m:'Erectores, glúteo, core',e:'peso',d:1,p:'birddog',k:'reps',z:[],
+ {id:'bird_dog',h:1,n:'Bird dog',g:'Core',m:'Erectores, glúteo, core',e:'peso',d:1,p:'birddog',k:'reps',z:[],
   t:['En cuadrupedia, espalda neutra.','Extiende brazo y pierna contrarios.','Mantén 2 s sin girar la cadera.'],x:['Arquear la espalda.','Girar la pelvis.'],alt:['dead_bug']},
- {id:'side_plank',n:'Plancha lateral',g:'Core',m:'Oblicuos, glúteo medio',e:'peso',d:2,p:'plank',k:'time',z:['hombro'],
+ {id:'side_plank',h:1,n:'Plancha lateral',g:'Core',m:'Oblicuos, glúteo medio',e:'peso',d:2,p:'plank',k:'time',z:['hombro'],
   t:['De lado, antebrazo bajo el hombro.','Eleva la cadera en línea recta.','Mantén respirando.'],x:['Cadera caída.','Hombro hundido.'],alt:['knee_plank','pallof']},
  {id:'farmer_walk',n:'Paseo del granjero',g:'Core',m:'Agarre, trapecio, core',e:'mancuerna',d:1,p:'walk',k:'time',z:['lumbar'],
   t:['Una mancuerna en cada mano.','Camina erguido con pasos cortos.','Hombros atrás y abdomen firme.'],x:['Inclinarse hacia un lado.','Encoger los hombros.'],alt:['plank']},
  {id:'back_ext',n:'Hiperextensiones a 45°',g:'Espalda',m:'Erectores, glúteos, isquios',e:'peso',d:1,p:'hinge',k:'reps',z:['lumbar'],
   t:['Cadera apoyada en el cojín.','Baja doblando la cadera con la espalda neutra.','Sube hasta alinear el cuerpo, sin pasarte.'],x:['Hiperextender al subir.','Ir rápido.'],alt:['glute_bridge','bird_dog']},
 
+ {id:'pushup',n:'Flexiones',g:'Pecho',m:'Pectoral, tríceps, hombro anterior, core',e:'peso',d:2,p:'pushup',k:'reps',z:['hombro','codo','muneca'],h:1,
+  t:['Manos algo más abiertas que los hombros.','Cuerpo recto de cabeza a talones, abdomen firme.','Baja el pecho hasta casi tocar el suelo con codos a 45°.','Empuja hasta estirar los brazos.'],x:['Cadera hundida o muy alta.','Codos abiertos a 90°.','Medio recorrido.'],alt:['pushup_knee','pushup_incline']},
+ {id:'pushup_knee',n:'Flexiones con rodillas apoyadas',g:'Pecho',m:'Pectoral, tríceps, core',e:'peso',d:1,p:'pushup',k:'reps',z:['hombro','codo','muneca'],h:1,
+  t:['Rodillas en el suelo (sobre una toalla).','Línea recta de cabeza a rodillas.','Baja el pecho controlando y empuja.'],x:['Doblar la cadera.','Bajar la cabeza antes que el pecho.'],alt:['pushup_incline','pushup']},
+ {id:'pike_pushup',n:'Flexiones en pica',g:'Hombros',m:'Deltoides, tríceps',e:'peso',d:2,p:'pushup',k:'reps',z:['hombro','cuello','muneca'],h:1,
+  t:['Cadera alta formando una V invertida.','Baja la cabeza hacia el suelo entre las manos.','Empuja hasta estirar los brazos.'],x:['Cargar el peso en el cuello.','Codos muy abiertos.'],alt:['pushup_knee']},
+ {id:'chair_dips',n:'Fondos en silla',g:'Brazos',m:'Tríceps, pectoral, hombro',e:'peso',d:2,p:'pushdown',k:'reps',z:['hombro','codo','muneca'],h:1,
+  t:['Silla estable contra la pared.','Manos en el borde, piernas dobladas.','Baja hasta que los codos formen unos 90°, no más.','Sube empujando con los brazos.'],x:['Bajar demasiado (estresa el hombro).','Silla que se mueve.'],alt:['pushup_knee']},
+ {id:'door_row',n:'Remo con toalla en puerta',g:'Espalda',m:'Dorsal, romboides, bíceps',e:'peso',d:1,p:'row',k:'reps',z:['codo'],h:1,
+  t:['Pasa una toalla por el pomo de una puerta cerrada y firme; agarra un extremo en cada mano.','Pies cerca de la puerta, cuerpo inclinado hacia atrás con brazos estirados.','Tira juntando los omóplatos hasta acercar el pecho.','Vuelve despacio. Más inclinación = más difícil.'],x:['Puerta abierta o que cede.','Tirar solo con los brazos.','Encoger los hombros.'],alt:['superman']},
+ {id:'superman',n:'Superman',g:'Espalda',m:'Erectores, glúteos, espalda alta',e:'peso',d:1,p:'birddog',k:'reps',z:['lumbar'],h:1,
+  t:['Boca abajo, brazos estirados al frente.','Eleva brazos y piernas unos centímetros a la vez.','Mantén 2 s y baja despacio.'],x:['Subir demasiado arqueando la lumbar.','Tensar el cuello.'],alt:['bird_dog']},
+ {id:'air_squat',n:'Sentadilla libre',g:'Piernas',m:'Cuádriceps, glúteos, core',e:'peso',d:1,p:'squat',k:'reps',z:['rodilla','cadera'],h:1,
+  t:['Pies a la anchura de los hombros, puntas algo abiertas.','Baja llevando la cadera atrás con el pecho alto.','Rodillas en la dirección de los pies.','Sube empujando con todo el pie.'],x:['Talones que se levantan.','Rodillas hacia dentro.'],alt:['box_squat','wall_sit']},
+ {id:'reverse_lunge',n:'Zancada atrás alterna',g:'Piernas',m:'Cuádriceps, glúteos',e:'peso',d:2,p:'lunge',k:'reps',z:['rodilla','cadera'],h:1,
+  t:['Da un paso atrás y baja la rodilla trasera hacia el suelo.','El peso en la pierna de delante.','Vuelve y alterna.'],x:['Rodilla delantera hacia dentro.','Inclinar mucho el tronco.'],alt:['split_squat','air_squat']},
+ {id:'wall_sit',n:'Sentadilla isométrica en pared',g:'Piernas',m:'Cuádriceps, glúteos',e:'peso',d:1,p:'squat',k:'time',z:['rodilla'],h:1,
+  t:['Espalda apoyada en la pared.','Baja hasta que las rodillas formen unos 90° o menos si molesta.','Mantén respirando.'],x:['Rodillas por delante de los pies.','Contener la respiración.'],alt:['box_squat']},
+ {id:'calf_bw',n:'Elevación de talones',g:'Piernas',m:'Gemelos, sóleo',e:'peso',d:1,p:'calf',k:'reps',z:[],h:1,
+  t:['De pie, apóyate ligeramente en una pared.','Sube de puntillas lo máximo posible y mantén 1 s.','Baja despacio.'],x:['Rebotar.','Recorrido corto.'],alt:['calf_raise']},
+ {id:'good_morning',n:'Buenos días sin peso',g:'Piernas',m:'Isquiotibiales, glúteos, erectores',e:'peso',d:1,p:'hinge',k:'reps',z:['lumbar'],h:1,
+  t:['Manos en la nuca o cruzadas al pecho.','Lleva la cadera atrás con la espalda recta y rodillas suaves.','Sube apretando glúteos.'],x:['Redondear la espalda.','Doblar mucho las rodillas.'],alt:['glute_bridge']},
+ {id:'mountain',n:'Escaladores lentos',g:'Core',m:'Core, hombros, cardio',e:'peso',d:2,p:'pushup',k:'time',z:['muneca','hombro'],h:1,
+  t:['Posición de flexión con brazos estirados.','Lleva una rodilla al pecho y alterna a ritmo controlado.','Cadera estable.'],x:['Cadera alta.','Ir tan rápido que se pierde la postura.'],alt:['plank']},
+ {id:'high_knees',n:'Marcha con rodillas altas',g:'Cardio',m:'Sistema cardiovascular, piernas',e:'cardio',d:1,p:'walk',k:'cardio',z:[],h:1,
+  t:['Marcha en el sitio subiendo las rodillas a la altura de la cadera.','Brazos acompañando.','Sin saltos: bajo impacto.'],x:['Saltar (más impacto en rodillas).','Encorvarse.'],alt:['walk_out']},
+ {id:'walk_out',n:'Caminar a paso rápido',g:'Cardio',m:'Sistema cardiovascular',e:'cardio',d:1,p:'walk',k:'cardio',z:[],h:1,
+  t:['Sal a caminar a un ritmo que te permita hablar con frases cortas.','Usa cuestas si las tienes cerca.'],x:['Ir tan rápido que no puedes hablar.'],alt:['high_knees']},
  {id:'treadmill',n:'Cinta de caminar',g:'Cardio',m:'Sistema cardiovascular, piernas',e:'cardio',d:1,p:'walk',k:'cardio',z:[],
   t:['Empieza caminando a ritmo cómodo.','Usa la inclinación (2–8%) antes que correr.','Brazos sueltos, sin agarrarte a la barandilla.'],x:['Agarrarse a la barra con inclinación alta.','Subir la velocidad demasiado pronto.'],alt:['elliptical','bike']},
  {id:'bike',n:'Bicicleta estática',g:'Cardio',m:'Sistema cardiovascular, cuádriceps',e:'cardio',d:1,p:'bike',k:'cardio',z:[],
@@ -115,6 +143,7 @@ const EX = [
 ];
 const EXM = Object.fromEntries(EX.map(e => [e.id, e]));
 const CARDIO = ['treadmill','bike','elliptical','rower'];
+const CARDIO_HOME = ['high_knees','walk_out'];
 const EQ_LABEL = {maquina:'Máquina',polea:'Polea',mancuerna:'Mancuerna',peso:'Peso corporal',cardio:'Cardio'};
 const DIFF = {1:'Básico',2:'Intermedio',3:'Avanzado'};
 const ZONES = {hombro:'Hombro',codo:'Codo',muneca:'Muñeca',lumbar:'Zona lumbar',cadera:'Cadera',rodilla:'Rodilla',cuello:'Cuello'};
@@ -267,6 +296,14 @@ function recommend(id, sessions, phase, ctx) {
     if (ctx.ready === 'baja') sec = Math.max(15, sec - 5);
     return {w: null, sec, action: last ? 'mantener' : 'nuevo', reason: last ? `Última vez: ${Math.max(...last.sets.map(x=>x.r||0))} s` : 'Primera vez: busca una postura perfecta.'};
   }
+  if (ex.e === 'peso') {
+    if (!logs.length) return {w: null, action: 'nuevo', reason: 'Primera vez: técnica limpia y deja 3–4 repeticiones en reserva.'};
+    const l = logs[0], best = Math.max(0, ...l.sets.filter(x => x.done).map(x => x.r || 0));
+    if (l.pain) return {w: null, action: 'bajar', reason: 'Hubo dolor la última vez: haz menos repeticiones y para si reaparece.'};
+    const hard = HARDER[id] && EXM[HARDER[id]];
+    if (best >= (l.target?.hi ?? phase.hi) && (l.rpe || 10) <= 7) return {w: null, action: 'subir', reason: hard ? `Lo dominas: prueba ${hard.n} o suma 2 repeticiones.` : 'Lo dominas: suma 2 repeticiones por serie.'};
+    return {w: null, action: 'mantener', reason: `Última vez: ${best} repeticiones. Busca ${Math.min(best + 1, l.target?.hi ?? phase.hi)}.`};
+  }
   if (!logs.length) return {w: null, action: 'nuevo', reason: `Primera vez: elige un peso con el que podrías hacer ${phase.lo + 4}–${phase.hi + 3} repeticiones limpias. Deja 4–5 en reserva.`};
   const last = logs[0], prev = logs[1];
   const done = last.sets.filter(x => x.done && x.w != null);
@@ -298,6 +335,10 @@ function recommend(id, sessions, phase, ctx) {
 }
 
 /* ---------- Session builder ---------- */
+const HARDER = {pushup_incline:'pushup_knee', pushup_knee:'pushup', box_squat:'air_squat', air_squat:'reverse_lunge', knee_plank:'plank', wall_sit:'air_squat', glute_bridge:'good_morning'};
+const HOME_CORE = ['box_squat','pushup_incline','door_row','glute_bridge','superman','plank'];
+const HOME_PRIORITY = {box_squat:7, pushup_incline:6, door_row:6, glute_bridge:5, superman:4, plank:3};
+const HOME_ACC = ['dead_bug','bird_dog','calf_bw','side_plank','good_morning'];
 const CORE = ['chest_press','lat_pulldown','leg_press','seated_row','shoulder_press','leg_curl','plank'];
 const PRIORITY = {leg_press:7, chest_press:6, lat_pulldown:6, seated_row:5, leg_curl:4, shoulder_press:4, plank:3};
 const ACCESSORY = ['face_pull','glute_bridge','dead_bug','lateral_raise','goblet_squat','bird_dog'];
@@ -318,6 +359,8 @@ function exSeconds(sets, rest, kind, sec) { const work = kind === 'time' ? (sec 
 
 function build(prof, sessions, check, now) {
   const minutes = check.minutes || prof.duration || 45;
+  const home = check.place === 'casa';
+  if (home) prof = {...prof, equipment: {maquina:false, polea:false, mancuerna:false, peso:true, cardio:true}};
   const week = pweek(prof, sessions, now), phase = phaseFor(week);
   const fat = fatigue(sessions, now);
   const rd = readiness(check, fat);
@@ -349,9 +392,11 @@ function build(prof, sessions, check, now) {
   if (avoid.length && !severe) msgs.push(`Se sustituye${avoid.length > 1 ? 'n' : ''} por dolor reciente: ${avoid.map(a => EXM[a].n).join(', ')}.`);
   let picks = [];
   if (!severe) {
-    for (const id of CORE) {
+    for (const id0 of home ? HOME_CORE : CORE) {
+      // calisthenics: harder variants as the phase advances
+      const id = home && phase.n >= 3 && id0 === 'box_squat' ? 'air_squat' : home && phase.n >= 4 && id0 === 'pushup_incline' ? 'pushup_knee' : id0;
       const sid = substitute(id, prof, zones, picks.map(p => p.id), avoid);
-      if (sid && !picks.some(p => p.id === sid)) picks.push({id: sid, from: sid !== id ? id : null, pr: PRIORITY[id] + Math.min(3, lastDone(sid) / 3)});
+      if (sid && !picks.some(p => p.id === sid)) picks.push({id: sid, from: sid !== id ? id : null, pr: (home ? HOME_PRIORITY[id0] : PRIORITY[id]) + Math.min(3, lastDone(sid) / 3)});
     }
     const ranked = [...picks].sort((a,b) => b.pr - a.pr);
     let used = 0; const keep = new Set();
@@ -366,8 +411,9 @@ function build(prof, sessions, check, now) {
     const spare = strengthSec - used;
     if (spare > 240 && rd.level !== 'baja') {
       const n = sessions.length;
-      for (let i = 0; i < ACCESSORY.length; i++) {
-        const id = ACCESSORY[(n + i) % ACCESSORY.length];
+      const ACC = home ? HOME_ACC : ACCESSORY;
+      for (let i = 0; i < ACC.length; i++) {
+        const id = ACC[(n + i) % ACC.length];
         if (picks.some(p => p.id === id) || !usable(id, prof, zones, avoid)) continue;
         if (exSeconds(2, rest, EXM[id].k, phase.plank) <= spare) { picks.push({id, from: null, acc: true}); break; }
       }
@@ -385,17 +431,17 @@ function build(prof, sessions, check, now) {
   });
 
   // cardio machine
-  const order = [prof.cardioPref || 'treadmill', ...CARDIO];
+  const order = home ? CARDIO_HOME : [prof.cardioPref || 'treadmill', ...CARDIO];
   const avoidC = {rower: zones.includes('lumbar') || zones.includes('hombro'), treadmill: zones.includes('rodilla') && check.painLevel >= 4};
   const machine = order.find(m => (prof.equipment?.cardio !== false) && !avoidC[m]) || 'bike';
   const easy = rd.level === 'baja' || severe || fat.level === 'alta';
   const mode = easy ? 'continuo suave' : phase.cardioMode;
   const rpe = easy ? '3–4' : phase.cardioRpe;
-  const cardio = {machine, min: cardioMin, mode, rpe, guide: cardioGuide(machine, mode, rpe, cardioMin)};
+  const cardio = {machine, min: cardioMin, mode, rpe, options: home ? CARDIO_HOME : CARDIO, guide: cardioGuide(machine, mode, rpe, cardioMin)};
 
-  const warm = warmup(t.warm, zones);
+  const warm = warmup(t.warm, zones, home);
   const cool = cooldown(t.cool);
-  return {created: now, minutes, week, phase: phase.n, phaseName: phase.name, readiness: rd, fatigue: fat.level, zones, severe, split: {...t, cardio: cardioMin}, rir: phase.rir, msgs, warm, exercises, cardio, cool};
+  return {created: now, place: home ? 'casa' : 'gym', minutes, week, phase: phase.n, phaseName: phase.name, readiness: rd, fatigue: fat.level, zones, severe, split: {...t, cardio: cardioMin}, rir: phase.rir, msgs, warm, exercises, cardio, cool};
 }
 
 function cardioGuide(m, mode, rpe, min) {
@@ -403,7 +449,9 @@ function cardioGuide(m, mode, rpe, min) {
     treadmill: 'Camina a 5–6 km/h con inclinación 2–6 %. Sube primero la inclinación, no la velocidad.',
     bike: 'Cadencia 75–90 rpm, resistencia media-baja.',
     elliptical: 'Ritmo constante, resistencia que te permita hablar.',
-    rower: '20–24 paladas/min, técnica antes que potencia.'
+    rower: '20–24 paladas/min, técnica antes que potencia.',
+    high_knees: 'Marcha en el sitio subiendo rodillas, sin saltos. Bajo impacto.',
+    walk_out: 'Sal a caminar rápido; si hay cuestas, mejor.'
   };
   let plan = `${min} min continuos a esfuerzo ${rpe}/10 (puedes hablar con frases).`;
   if (mode.startsWith('intervalos')) {
@@ -412,7 +460,7 @@ function cardioGuide(m, mode, rpe, min) {
   }
   return `${plan} ${tips[m]}`;
 }
-function warmup(min, zones) {
+function warmup(min, zones, home) {
   const sec = min * 60, cardio = Math.max(90, sec - 150);
   const mob = [
     {t:'Círculos de hombros y brazos', s:30, skip: zones.includes('hombro')},
@@ -421,7 +469,7 @@ function warmup(min, zones) {
     {t:'Sentadilla al aire lenta (10)', s:30, skip: zones.includes('rodilla')},
     {t:'Gato-camello (8)', s:30}
   ].filter(x => !x.skip);
-  const items = [{t:'Cardio suave (bici o cinta)', s:cardio}];
+  const items = [{t: home ? 'Marcha suave en el sitio' : 'Cardio suave (bici o cinta)', s:cardio}];
   let left = sec - cardio;
   for (const m of mob) { if (left < 20) break; items.push({t:m.t, s:Math.min(m.s, left)}); left -= m.s; }
   return items;
@@ -505,7 +553,7 @@ function newRecords(before, session) {
 }
 function volume(s) { return (s.exercises || []).reduce((t, e) => t + e.sets.reduce((u, x) => u + (x.done && x.w ? x.w * (x.r || 0) : 0), 0), 0); }
 
-return {EX, EXM, CARDIO, EQ_LABEL, DIFF, ZONES, PHASES, demoSVG, dayKey, weekStart, monthKey, DAY,
+return {EX, EXM, CARDIO, CARDIO_HOME, HARDER, EQ_LABEL, DIFF, ZONES, PHASES, demoSVG, dayKey, weekStart, monthKey, DAY,
   programWeek, pweek, phaseFor, fatigue, readiness, split, recommend, build, nextUp, records, newRecords, volume, strength, LIFTS, lastWeight, exLogs, substitute, usable, stepFor};
 })();
 if (typeof module !== 'undefined') module.exports = GP;

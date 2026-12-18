@@ -117,7 +117,7 @@ with sync_playwright() as p:
     pg.click('[data-act=pTab][data-v=stats]'); pg.wait_for_timeout(200); pg.screenshot(path='s_stats.png',full_page=True)
     ok(pg.is_visible('text=Récords personales'),'stats')
     pg.click('[data-tab=library]'); pg.fill('#libQ','remo'); n=pg.locator('#libList [data-act=exInfo]').count(); ok(n>=4,f'search remo {n}')
-    pg.fill('#libQ',''); names=pg.locator('#libList [data-act=exInfo] b').all_inner_texts(); ok(names==pg.evaluate("n=>[...n].sort((a,b)=>a.localeCompare(b,'es',{sensitivity:'base'}))",names) and len(names)==47,'list alphabetical')
+    pg.fill('#libQ',''); names=pg.locator('#libList [data-act=exInfo] b').all_inner_texts(); ok(names==pg.evaluate("n=>[...n].sort((a,b)=>a.localeCompare(b,'es',{sensitivity:'base'}))",names) and len(names)==61,'list alphabetical (61)')
     pg.select_option('#exPick','plank'); ok(pg.is_visible('.sheet >> text=Plancha abdominal'),'dropdown opens exercise'); pg.mouse.click(10,10)
     pg.click('[data-act=libG][data-v=Piernas]'); ok(pg.locator('.itile.on').count()==3,'icon filters active')
     pg.click('[data-act=libG][data-v=Todos]'); pg.click('[data-act=libE][data-v=mancuerna]'); pg.wait_for_timeout(100)
@@ -144,6 +144,11 @@ with sync_playwright() as p:
     pg.click('[data-act=go]'); pg.click('[data-act=woMenu]'); pg.click('[data-act=finishNow]'); ok(pg.is_visible('text=Sesión completada'),'finish early')
     pg.click('[data-act=saveSession]'); ok(pg.is_visible('text=No has registrado'),'empty save guarded'); pg.click('[data-r="1"]')
     ok(pg.evaluate('window.__GP.S.active') is None,'discarded')
+    # calisthenics at home
+    pg.click('[data-tab=train]'); pg.click('[data-act=startHome]'); ok(pg.is_visible('.seg >> button.on:has-text("En casa")'),'home place preselected')
+    pg.click('[data-ck=minutes][data-v="30"]'); pg.click('[data-act=buildPlan]'); t=pg.inner_text('.sheet'); ok('Calistenia · 30 min' in t and 'Prensa' not in t,'home plan: '+t[:120].replace('\n',' | '))
+    pg.click('[data-act=go]'); pg.click('[data-act=warmDone] >> nth=-1'); ok(pg.locator('.nstep').count()==0 and pg.is_visible('text=Peso corporal'),'bodyweight set: no weight stepper')
+    pg.click('[data-act=woMenu]'); pg.click('[data-act=discard]'); pg.click('[data-r="1"]')
     # cardio only
     pg.click('[data-tab=train]'); pg.click('[data-act=startCardio]'); pg.click('[data-ck=minutes][data-v="30"]'); pg.click('[data-act=buildPlan]'); ok('Cardio · 30 min' in pg.inner_text('.sheet'),'cardio only plan')
     pg.screenshot(path='s_train.png')
