@@ -21,7 +21,7 @@ Web: https://alvaromorar.github.io/Gym-progress/
 | `src/03-app.js` | Interfaz, modo entrenamiento, almacenamiento |
 | `src/026-icons.js` | Iconos Tabler (MIT, https://tabler.io/icons) |
 | `src/ob.css` | Test inicial, selectores −/+ y tablas del plan |
-| `src/bear.svg` | Logo |
+| `logo-*.png`, `apple-*.png`, `icon-*-*.png` | Logos del oso por tema (verde, rojo, rosa) e iconos |
 | `tests/` | Pruebas del motor (Node) y end-to-end (Playwright) |
 
 ## Desarrollo

@@ -9,7 +9,7 @@ p,.note{text-wrap:pretty}
 .top h1{font-size:clamp(28px,8.8vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1}
 .top small{font-size:15px;font-weight:600}
 .wm{font-size:clamp(27px,8.6vw,38px)!important;font-weight:900!important;font-style:italic;letter-spacing:-.03em!important;line-height:.95!important;white-space:nowrap}
-.hbear{width:clamp(44px,13vw,56px);flex:none;color:var(--lime);filter:drop-shadow(0 0 14px color-mix(in srgb,var(--lime) 35%,transparent));animation:growl .5s 1s ease-in-out 1}
+.hbear{width:clamp(52px,15vw,66px);flex:none;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--lime) 35%,transparent));animation:growl .5s 1s ease-in-out 1}
 .hbear svg{display:block;width:100%;height:auto}
 @keyframes growl{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-5deg) scale(1.08)}50%{transform:rotate(5deg) scale(1.1)}75%{transform:rotate(-3deg) scale(1.04)}}
 .hero h2{font-size:clamp(28px,9vw,40px)!important;font-weight:800!important;letter-spacing:-.035em;line-height:1}

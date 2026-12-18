@@ -10,15 +10,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="BEAST MODE">
-<script>try{var t=localStorage.getItem('gp:theme');if(t&&t!=='lima')document.documentElement.dataset.gp=t}catch(e){}</script>
+<script>var GPT='lima';try{GPT=localStorage.getItem('gp:theme')||'lima';if(GPT!=='lima')document.documentElement.dataset.gp=GPT}catch(e){}var GPL={lima:'verde',ajax:'rojo',aurora:'rosa'}[GPT]||'verde';</script>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" id="appleIcon" href="apple-verde.png"><script>document.getElementById('appleIcon').href='apple-'+GPL+'.png'</script>
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--font:Inter;--bg:#0b0b0c;--s1:#151517;--s2:#1d1d20;--s3:#28282c;--line:#2c2c31;--ink:#f3f3f1;--mut:#9b9ba2;--dim:#6d6d74;--lime:#c8f73a;--lime2:#a9d61f;--onlime:#0b0b0c;--red:#ff5d52;--amber:#ffb627;--blue:#5ac8fa;--r:18px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;--font:Inter;--bg:#0b0b0c;--s1:#151517;--s2:#1d1d20;--s3:#28282c;--line:#2c2c31;--ink:#f3f3f1;--mut:#9b9ba2;--dim:#6d6d74;--lime:#22f660;--lime2:#13c94a;--onlime:#0b0b0c;--red:#ff5d52;--amber:#ffb627;--blue:#5ac8fa;--r:18px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.45 var(--font),-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
@@ -29,17 +29,16 @@ button{cursor:pointer;border:0;background:none;padding:0}
 input,select,textarea{font-size:16px;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%;min-height:46px}
 input:focus,select:focus,textarea:focus{border-color:var(--lime);outline:none}
 .hidden{display:none!important}
-:root[data-gp=ajax]{--font:Roboto;--bg:#000;--s1:#111214;--s2:#1a1b1e;--s3:#27282c;--line:#2b2c30;--ink:#fff;--mut:#a4a6ac;--dim:#6c6e74;--lime:#e3001b;--lime2:#b80016;--onlime:#fff;--red:#ff7a45;--r:12px}
+:root[data-gp=ajax]{--font:Roboto;--bg:#000;--s1:#111214;--s2:#1a1b1e;--s3:#27282c;--line:#2b2c30;--ink:#fff;--mut:#a4a6ac;--dim:#6c6e74;--lime:#e40001;--lime2:#b30001;--onlime:#fff;--red:#ff7a45;--r:12px}
 :root[data-gp=ajax] .btn,:root[data-gp=ajax] .stepper button{border-radius:10px}
 :root[data-gp=ajax] h1,:root[data-gp=ajax] h2{font-weight:900;letter-spacing:-.01em}
-:root[data-gp=aurora]{--font:Nunito;--bg:#130d18;--s1:#1d1524;--s2:#271c30;--s3:#35283f;--line:#3b2d47;--ink:#fdf2f8;--mut:#c4adcd;--dim:#8a7494;--lime:#ff8fc8;--lime2:#ff5fae;--onlime:#2a0a1d;--blue:#b79cff;--r:22px}
+:root[data-gp=aurora]{--font:Nunito;--bg:#130d18;--s1:#1d1524;--s2:#271c30;--s3:#35283f;--line:#3b2d47;--ink:#fdf2f8;--mut:#c4adcd;--dim:#8a7494;--lime:#fc2480;--lime2:#d81b6c;--onlime:#fff;--blue:#b79cff;--r:22px}
 :root[data-gp=aurora] .btn{border-radius:18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 html{background:var(--bg)}body{background:transparent}
 #splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s ease,transform .5s ease}
 #splash.out{opacity:0;transform:scale(1.06);pointer-events:none}
-#splash .logo{width:150px;height:150px;color:var(--lime);--bk:var(--bg);filter:drop-shadow(0 0 28px color-mix(in srgb,var(--lime) 45%,transparent));animation:spop .7s cubic-bezier(.2,1.5,.4,1) both,growl .5s .75s ease-in-out 2}
-#splash .logo svg{width:100%;height:100%}
+#splash .logo{width:min(56vw,230px);height:auto;filter:drop-shadow(0 0 30px color-mix(in srgb,var(--lime) 40%,transparent));animation:spop .7s cubic-bezier(.2,1.5,.4,1) both,growl .5s .75s ease-in-out 2}
 @keyframes growl{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-4deg) scale(1.06)}40%{transform:rotate(4deg) scale(1.08)}60%{transform:rotate(-3deg) scale(1.05)}80%{transform:rotate(2deg) scale(1.03)}}
 .bear .bf{fill:currentColor}.bear .bk{fill:var(--bk,var(--bg))}.bear .bks{stroke:var(--bk,var(--bg))}
 .wm{font-weight:900!important;letter-spacing:-.01em;font-style:italic}
@@ -58,7 +57,7 @@ html{background:var(--bg)}body{background:transparent}
 </style>
 </head>
 <body>
-<div id="splash" role="status" aria-label="Cargando BEAST MODE"><div class="logo"><svg class="bear" viewBox="0 0 100 100" aria-hidden="true"><g class="bf"><circle cx="21" cy="23" r="13"/><circle cx="79" cy="23" r="13"/><path d="M50 17 C 74 17 90 30 91 50 L 96 57 L 90 60 L 93 67 L 86 69 C 80 84 66 93 50 93 C 34 93 20 84 14 69 L 7 67 L 10 60 L 4 57 L 9 50 C 10 30 26 17 50 17 Z"/></g><g class="bk"><circle cx="21" cy="23" r="6.5"/><circle cx="79" cy="23" r="6.5"/><path d="M17 37 L45 45 L43 51 L16 43 Z"/><path d="M83 37 L55 45 L57 51 L84 43 Z"/><path d="M23 47 L41 52 L36 57 L25 54 Z"/><path d="M77 47 L59 52 L64 57 L75 54 Z"/><ellipse cx="50" cy="72" rx="25" ry="17" fill="none" class="bks" stroke-width="3"/><path d="M40 55 C 44 52 56 52 60 55 L 50 63 Z"/><path d="M31 72 C 40 66 60 66 69 72 C 64 86 36 86 31 72 Z"/><path d="M46 46 L50 41 L54 46" class="bks" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><g class="bf"><path d="M36 71 L42 69.6 L39.5 78.5 Z"/><path d="M64 71 L58 69.6 L60.5 78.5 Z"/><path d="M44 83 L48.5 83.4 L46 76 Z"/><path d="M56 83 L51.5 83.4 L54 76 Z"/><circle cx="31" cy="52.5" r="1.7"/><circle cx="69" cy="52.5" r="1.7"/></g></svg></div><h1 class="wm">BEAST MODE</h1><p id="sphrase">Cada serie cuenta</p><div class="sbar"><i></i></div></div>
+<div id="splash" role="status" aria-label="Cargando BEAST MODE"><img class="logo" id="slogo" src="logo-verde.png" alt=""><script>document.getElementById('slogo').src='logo-'+GPL+'.png'</script><h1 class="wm">BEAST MODE</h1><p id="sphrase">Cada serie cuenta</p><div class="sbar"><i></i></div></div>
 <script>try{var P=['Modo bestia: activado','Más fuerte que ayer','La disciplina gana a la motivación','Hoy se entrena. Sin excusas','Tu cuerpo se construye hoy','Constancia es tu superpoder'];document.getElementById('sphrase').textContent=P[Math.floor(Math.random()*P.length)]}catch(e){}</script>
 <script>setTimeout(function(){var s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(function(){s.remove()},600)}},4500);window.addEventListener('error',function(e){var s=document.getElementById('splash');if(s)s.remove();var d=document.createElement('div');d.className='toast';d.textContent='Error: '+(e.message||'desconocido');document.body.appendChild(d);setTimeout(function(){d.remove()},6000)});</script>
 <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -341,7 +340,7 @@ p,.note{text-wrap:pretty}
 .top h1{font-size:clamp(28px,8.8vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1}
 .top small{font-size:15px;font-weight:600}
 .wm{font-size:clamp(27px,8.6vw,38px)!important;font-weight:900!important;font-style:italic;letter-spacing:-.03em!important;line-height:.95!important;white-space:nowrap}
-.hbear{width:clamp(44px,13vw,56px);flex:none;color:var(--lime);filter:drop-shadow(0 0 14px color-mix(in srgb,var(--lime) 35%,transparent));animation:growl .5s 1s ease-in-out 1}
+.hbear{width:clamp(52px,15vw,66px);flex:none;filter:drop-shadow(0 0 16px color-mix(in srgb,var(--lime) 35%,transparent));animation:growl .5s 1s ease-in-out 1}
 .hbear svg{display:block;width:100%;height:auto}
 @keyframes growl{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-5deg) scale(1.08)}50%{transform:rotate(5deg) scale(1.1)}75%{transform:rotate(-3deg) scale(1.04)}}
 .hero h2{font-size:clamp(28px,9vw,40px)!important;font-weight:800!important;letter-spacing:-.035em;line-height:1}
@@ -937,7 +936,7 @@ const DAY = GP.DAY, ws = GP.weekStart;
 
 /* ---------- Levels ---------- */
 const TITLES = [[1,'Novato'],[5,'Constante'],[10,'Atleta'],[15,'Guerrero'],[20,'Titán'],[30,'Leyenda']];
-const cost = L => 300 + 150 * (L - 1);
+const cost = L => 500 + 250 * (L - 1) + 20 * (L - 1) ** 2;
 function level(xp) {
   let L = 1, base = 0;
   while (xp >= base + cost(L)) { base += cost(L); L++; }
@@ -1196,18 +1195,20 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const now = () => Date.now();
-const BEAR = '<svg class="bear" viewBox="0 0 100 100" aria-hidden="true"><g class="bf"><circle cx="21" cy="23" r="13"/><circle cx="79" cy="23" r="13"/><path d="M50 17 C 74 17 90 30 91 50 L 96 57 L 90 60 L 93 67 L 86 69 C 80 84 66 93 50 93 C 34 93 20 84 14 69 L 7 67 L 10 60 L 4 57 L 9 50 C 10 30 26 17 50 17 Z"/></g><g class="bk"><circle cx="21" cy="23" r="6.5"/><circle cx="79" cy="23" r="6.5"/><path d="M17 37 L45 45 L43 51 L16 43 Z"/><path d="M83 37 L55 45 L57 51 L84 43 Z"/><path d="M23 47 L41 52 L36 57 L25 54 Z"/><path d="M77 47 L59 52 L64 57 L75 54 Z"/><ellipse cx="50" cy="72" rx="25" ry="17" fill="none" class="bks" stroke-width="3"/><path d="M40 55 C 44 52 56 52 60 55 L 50 63 Z"/><path d="M31 72 C 40 66 60 66 69 72 C 64 86 36 86 31 72 Z"/><path d="M46 46 L50 41 L54 46" class="bks" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><g class="bf"><path d="M36 71 L42 69.6 L39.5 78.5 Z"/><path d="M64 71 L58 69.6 L60.5 78.5 Z"/><path d="M44 83 L48.5 83.4 L46 76 Z"/><path d="M56 83 L51.5 83.4 L54 76 Z"/><circle cx="31" cy="52.5" r="1.7"/><circle cx="69" cy="52.5" r="1.7"/></g></svg>';
-const cssv = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim() || '#c8f73a';
+const LOGO = {lima: 'logo-verde.png', ajax: 'logo-rojo.png', aurora: 'logo-rosa.png'};
+const logoImg = () => `<img src="${LOGO[S.profile.theme] || LOGO.lima}" alt="" width="56" height="56" style="display:block;width:100%;height:auto">`;
+const cssv = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim() || '#22f660';
 const THEMES = {
-  lima:   {n:'Verde', d:'', bg:'#0b0b0c', s:'#1d1d20', a:'#c8f73a', ink:'#f3f3f1', f:'-apple-system,Inter'},
-  ajax:   {n:'Rojo', d:'', bg:'#000000', s:'#1a1b1e', a:'#e3001b', ink:'#ffffff', f:'Roboto'},
-  aurora: {n:'Rosa', d:'', bg:'#130d18', s:'#271c30', a:'#ff8fc8', ink:'#fdf2f8', f:'Nunito'}
+  lima:   {n:'Verde', d:'', bg:'#0b0b0c', s:'#1d1d20', a:'#22f660', ink:'#f3f3f1', f:'-apple-system,Inter'},
+  ajax:   {n:'Rojo', d:'', bg:'#000000', s:'#1a1b1e', a:'#e40001', ink:'#ffffff', f:'Roboto'},
+  aurora: {n:'Rosa', d:'', bg:'#130d18', s:'#271c30', a:'#fc2480', ink:'#fdf2f8', f:'Nunito'}
 };
 function applyTheme(t) {
   t = THEMES[t] ? t : 'lima';
   if (t === 'lima') delete document.documentElement.dataset.gp; else document.documentElement.dataset.gp = t;
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', THEMES[t].bg);
   try { localStorage.setItem('gp:theme', t); } catch {}
+  const ai = document.getElementById('appleIcon'); if (ai) ai.href = 'apple-' + {lima: 'verde', ajax: 'rojo', aurora: 'rosa'}[t] + '.png';
 }
 
 /* ---------- Storage: IndexedDB with localStorage / memory fallback ---------- */
@@ -1453,7 +1454,7 @@ function vHome() {
   const days = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
   const today = (new Date().getDay() + 6) % 7;
   return `
-  <div class="top"><div><small>${esc(greet)}${p.name ? ', ' + esc(p.name) : ''}</small><h1 class="wm">BEAST MODE</h1></div><span class="hbear" aria-hidden="true">${BEAR}</span></div>
+  <div class="top"><div><small>${esc(greet)}${p.name ? ', ' + esc(p.name) : ''}</small><h1 class="wm">BEAST MODE</h1></div><span class="hbear" aria-hidden="true">${logoImg()}</span></div>
   ${S.active ? `<div class="card" style="border-color:var(--lime)"><div class="row between"><div><b>Entrenamiento en curso</b><div class="note">Empezado ${fdate(S.active.startedAt, {hour:'2-digit', minute:'2-digit'})} · ${S.active.pausedAt ? 'en pausa' : 'activo'}</div></div><button class="btn pri" data-act="resume">${I.play}Reanudar</button></div></div>` : ''}
   ${playerCard()}
   <section class="card hero" style="padding:20px">
@@ -2059,7 +2060,7 @@ function vProfile() {
   const p = S.profile;
   const ch = (k, v, l, on) => `<button class="chip ${on ? 'on' : ''}" data-act="pf" data-k="${k}" data-v="${v}">${l}</button>`;
   return `<div class="top"><div><h1>Perfil</h1></div></div>
-  <section class="card"><h3>Tema</h3><div class="grid3">${Object.entries(THEMES).map(([k, t]) => `<button class="themec ${(p.theme || 'lima') === k ? 'on' : ''}" data-act="theme" data-v="${k}" style="background:${t.bg};border-color:${(p.theme || 'lima') === k ? t.a : t.s};font-family:${t.f},system-ui"><span style="display:flex;gap:5px;margin-bottom:10px"><i style="background:${t.a}"></i><i style="background:${t.s}"></i><i style="background:${t.ink}"></i></span><b style="color:${t.ink}">${t.n}</b><span class="tbtn" style="background:${t.a};color:${k === 'lima' ? '#0b0b0c' : k === 'ajax' ? '#fff' : '#2a0a1d'}">Aa</span></button>`).join('')}</div></section>
+  <section class="card"><h3>Tema</h3><div class="grid3">${Object.entries(THEMES).map(([k, t]) => `<button class="themec ${(p.theme || 'lima') === k ? 'on' : ''}" data-act="theme" data-v="${k}" style="background:${t.bg};border-color:${(p.theme || 'lima') === k ? t.a : t.s};font-family:${t.f},system-ui"><span style="display:flex;gap:5px;margin-bottom:10px"><i style="background:${t.a}"></i><i style="background:${t.s}"></i><i style="background:${t.ink}"></i></span><b style="color:${t.ink}">${t.n}</b><span class="tbtn" style="background:${t.a};color:${k === 'lima' ? '#0b0b0c' : '#fff'}">Aa</span></button>`).join('')}</div></section>
   <button class="btn block" data-act="retest" style="margin-bottom:12px">${ti('target-arrow', 22)}Repetir test y rehacer plan</button>
   <section class="card"><h3>Datos personales</h3>
     <label class="f"><span>Nombre</span><input id="p-name" value="${esc(p.name)}" placeholder="Tu nombre" autocomplete="given-name"></label>

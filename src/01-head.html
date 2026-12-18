@@ -10,15 +10,15 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="BEAST MODE">
-<script>try{var t=localStorage.getItem('gp:theme');if(t&&t!=='lima')document.documentElement.dataset.gp=t}catch(e){}</script>
+<script>var GPT='lima';try{GPT=localStorage.getItem('gp:theme')||'lima';if(GPT!=='lima')document.documentElement.dataset.gp=GPT}catch(e){}var GPL={lima:'verde',ajax:'rojo',aurora:'rosa'}[GPT]||'verde';</script>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" id="appleIcon" href="apple-verde.png"><script>document.getElementById('appleIcon').href='apple-'+GPL+'.png'</script>
 <link rel="icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--font:Inter;--bg:#0b0b0c;--s1:#151517;--s2:#1d1d20;--s3:#28282c;--line:#2c2c31;--ink:#f3f3f1;--mut:#9b9ba2;--dim:#6d6d74;--lime:#c8f73a;--lime2:#a9d61f;--onlime:#0b0b0c;--red:#ff5d52;--amber:#ffb627;--blue:#5ac8fa;--r:18px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark;--font:Inter;--bg:#0b0b0c;--s1:#151517;--s2:#1d1d20;--s3:#28282c;--line:#2c2c31;--ink:#f3f3f1;--mut:#9b9ba2;--dim:#6d6d74;--lime:#22f660;--lime2:#13c94a;--onlime:#0b0b0c;--red:#ff5d52;--amber:#ffb627;--blue:#5ac8fa;--r:18px;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--ink)}
 body{font:16px/1.45 var(--font),-apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
@@ -29,17 +29,16 @@ button{cursor:pointer;border:0;background:none;padding:0}
 input,select,textarea{font-size:16px;background:var(--s2);border:1px solid var(--line);border-radius:12px;padding:12px;width:100%;min-height:46px}
 input:focus,select:focus,textarea:focus{border-color:var(--lime);outline:none}
 .hidden{display:none!important}
-:root[data-gp=ajax]{--font:Roboto;--bg:#000;--s1:#111214;--s2:#1a1b1e;--s3:#27282c;--line:#2b2c30;--ink:#fff;--mut:#a4a6ac;--dim:#6c6e74;--lime:#e3001b;--lime2:#b80016;--onlime:#fff;--red:#ff7a45;--r:12px}
+:root[data-gp=ajax]{--font:Roboto;--bg:#000;--s1:#111214;--s2:#1a1b1e;--s3:#27282c;--line:#2b2c30;--ink:#fff;--mut:#a4a6ac;--dim:#6c6e74;--lime:#e40001;--lime2:#b30001;--onlime:#fff;--red:#ff7a45;--r:12px}
 :root[data-gp=ajax] .btn,:root[data-gp=ajax] .stepper button{border-radius:10px}
 :root[data-gp=ajax] h1,:root[data-gp=ajax] h2{font-weight:900;letter-spacing:-.01em}
-:root[data-gp=aurora]{--font:Nunito;--bg:#130d18;--s1:#1d1524;--s2:#271c30;--s3:#35283f;--line:#3b2d47;--ink:#fdf2f8;--mut:#c4adcd;--dim:#8a7494;--lime:#ff8fc8;--lime2:#ff5fae;--onlime:#2a0a1d;--blue:#b79cff;--r:22px}
+:root[data-gp=aurora]{--font:Nunito;--bg:#130d18;--s1:#1d1524;--s2:#271c30;--s3:#35283f;--line:#3b2d47;--ink:#fdf2f8;--mut:#c4adcd;--dim:#8a7494;--lime:#fc2480;--lime2:#d81b6c;--onlime:#fff;--blue:#b79cff;--r:22px}
 :root[data-gp=aurora] .btn{border-radius:18px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 html{background:var(--bg)}body{background:transparent}
 #splash{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;transition:opacity .5s ease,transform .5s ease}
 #splash.out{opacity:0;transform:scale(1.06);pointer-events:none}
-#splash .logo{width:150px;height:150px;color:var(--lime);--bk:var(--bg);filter:drop-shadow(0 0 28px color-mix(in srgb,var(--lime) 45%,transparent));animation:spop .7s cubic-bezier(.2,1.5,.4,1) both,growl .5s .75s ease-in-out 2}
-#splash .logo svg{width:100%;height:100%}
+#splash .logo{width:min(56vw,230px);height:auto;filter:drop-shadow(0 0 30px color-mix(in srgb,var(--lime) 40%,transparent));animation:spop .7s cubic-bezier(.2,1.5,.4,1) both,growl .5s .75s ease-in-out 2}
 @keyframes growl{0%,100%{transform:rotate(0) scale(1)}20%{transform:rotate(-4deg) scale(1.06)}40%{transform:rotate(4deg) scale(1.08)}60%{transform:rotate(-3deg) scale(1.05)}80%{transform:rotate(2deg) scale(1.03)}}
 .bear .bf{fill:currentColor}.bear .bk{fill:var(--bk,var(--bg))}.bear .bks{stroke:var(--bk,var(--bg))}
 .wm{font-weight:900!important;letter-spacing:-.01em;font-style:italic}
@@ -58,7 +57,7 @@ html{background:var(--bg)}body{background:transparent}
 </style>
 </head>
 <body>
-<div id="splash" role="status" aria-label="Cargando BEAST MODE"><div class="logo"><svg class="bear" viewBox="0 0 100 100" aria-hidden="true"><g class="bf"><circle cx="21" cy="23" r="13"/><circle cx="79" cy="23" r="13"/><path d="M50 17 C 74 17 90 30 91 50 L 96 57 L 90 60 L 93 67 L 86 69 C 80 84 66 93 50 93 C 34 93 20 84 14 69 L 7 67 L 10 60 L 4 57 L 9 50 C 10 30 26 17 50 17 Z"/></g><g class="bk"><circle cx="21" cy="23" r="6.5"/><circle cx="79" cy="23" r="6.5"/><path d="M17 37 L45 45 L43 51 L16 43 Z"/><path d="M83 37 L55 45 L57 51 L84 43 Z"/><path d="M23 47 L41 52 L36 57 L25 54 Z"/><path d="M77 47 L59 52 L64 57 L75 54 Z"/><ellipse cx="50" cy="72" rx="25" ry="17" fill="none" class="bks" stroke-width="3"/><path d="M40 55 C 44 52 56 52 60 55 L 50 63 Z"/><path d="M31 72 C 40 66 60 66 69 72 C 64 86 36 86 31 72 Z"/><path d="M46 46 L50 41 L54 46" class="bks" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><g class="bf"><path d="M36 71 L42 69.6 L39.5 78.5 Z"/><path d="M64 71 L58 69.6 L60.5 78.5 Z"/><path d="M44 83 L48.5 83.4 L46 76 Z"/><path d="M56 83 L51.5 83.4 L54 76 Z"/><circle cx="31" cy="52.5" r="1.7"/><circle cx="69" cy="52.5" r="1.7"/></g></svg></div><h1 class="wm">BEAST MODE</h1><p id="sphrase">Cada serie cuenta</p><div class="sbar"><i></i></div></div>
+<div id="splash" role="status" aria-label="Cargando BEAST MODE"><img class="logo" id="slogo" src="logo-verde.png" alt=""><script>document.getElementById('slogo').src='logo-'+GPL+'.png'</script><h1 class="wm">BEAST MODE</h1><p id="sphrase">Cada serie cuenta</p><div class="sbar"><i></i></div></div>
 <script>try{var P=['Modo bestia: activado','Más fuerte que ayer','La disciplina gana a la motivación','Hoy se entrena. Sin excusas','Tu cuerpo se construye hoy','Constancia es tu superpoder'];document.getElementById('sphrase').textContent=P[Math.floor(Math.random()*P.length)]}catch(e){}</script>
 <script>setTimeout(function(){var s=document.getElementById('splash');if(s){s.classList.add('out');setTimeout(function(){s.remove()},600)}},4500);window.addEventListener('error',function(e){var s=document.getElementById('splash');if(s)s.remove();var d=document.createElement('div');d.className='toast';d.textContent='Error: '+(e.message||'desconocido');document.body.appendChild(d);setTimeout(function(){d.remove()},6000)});</script>
 <div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>

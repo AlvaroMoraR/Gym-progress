@@ -8,18 +8,20 @@ const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const now = () => Date.now();
-const BEAR = '<svg class="bear" viewBox="0 0 100 100" aria-hidden="true"><g class="bf"><circle cx="21" cy="23" r="13"/><circle cx="79" cy="23" r="13"/><path d="M50 17 C 74 17 90 30 91 50 L 96 57 L 90 60 L 93 67 L 86 69 C 80 84 66 93 50 93 C 34 93 20 84 14 69 L 7 67 L 10 60 L 4 57 L 9 50 C 10 30 26 17 50 17 Z"/></g><g class="bk"><circle cx="21" cy="23" r="6.5"/><circle cx="79" cy="23" r="6.5"/><path d="M17 37 L45 45 L43 51 L16 43 Z"/><path d="M83 37 L55 45 L57 51 L84 43 Z"/><path d="M23 47 L41 52 L36 57 L25 54 Z"/><path d="M77 47 L59 52 L64 57 L75 54 Z"/><ellipse cx="50" cy="72" rx="25" ry="17" fill="none" class="bks" stroke-width="3"/><path d="M40 55 C 44 52 56 52 60 55 L 50 63 Z"/><path d="M31 72 C 40 66 60 66 69 72 C 64 86 36 86 31 72 Z"/><path d="M46 46 L50 41 L54 46" class="bks" stroke-width="2.5" fill="none" stroke-linecap="round"/></g><g class="bf"><path d="M36 71 L42 69.6 L39.5 78.5 Z"/><path d="M64 71 L58 69.6 L60.5 78.5 Z"/><path d="M44 83 L48.5 83.4 L46 76 Z"/><path d="M56 83 L51.5 83.4 L54 76 Z"/><circle cx="31" cy="52.5" r="1.7"/><circle cx="69" cy="52.5" r="1.7"/></g></svg>';
-const cssv = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim() || '#c8f73a';
+const LOGO = {lima: 'logo-verde.png', ajax: 'logo-rojo.png', aurora: 'logo-rosa.png'};
+const logoImg = () => `<img src="${LOGO[S.profile.theme] || LOGO.lima}" alt="" width="56" height="56" style="display:block;width:100%;height:auto">`;
+const cssv = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim() || '#22f660';
 const THEMES = {
-  lima:   {n:'Verde', d:'', bg:'#0b0b0c', s:'#1d1d20', a:'#c8f73a', ink:'#f3f3f1', f:'-apple-system,Inter'},
-  ajax:   {n:'Rojo', d:'', bg:'#000000', s:'#1a1b1e', a:'#e3001b', ink:'#ffffff', f:'Roboto'},
-  aurora: {n:'Rosa', d:'', bg:'#130d18', s:'#271c30', a:'#ff8fc8', ink:'#fdf2f8', f:'Nunito'}
+  lima:   {n:'Verde', d:'', bg:'#0b0b0c', s:'#1d1d20', a:'#22f660', ink:'#f3f3f1', f:'-apple-system,Inter'},
+  ajax:   {n:'Rojo', d:'', bg:'#000000', s:'#1a1b1e', a:'#e40001', ink:'#ffffff', f:'Roboto'},
+  aurora: {n:'Rosa', d:'', bg:'#130d18', s:'#271c30', a:'#fc2480', ink:'#fdf2f8', f:'Nunito'}
 };
 function applyTheme(t) {
   t = THEMES[t] ? t : 'lima';
   if (t === 'lima') delete document.documentElement.dataset.gp; else document.documentElement.dataset.gp = t;
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', THEMES[t].bg);
   try { localStorage.setItem('gp:theme', t); } catch {}
+  const ai = document.getElementById('appleIcon'); if (ai) ai.href = 'apple-' + {lima: 'verde', ajax: 'rojo', aurora: 'rosa'}[t] + '.png';
 }
 
 /* ---------- Storage: IndexedDB with localStorage / memory fallback ---------- */
@@ -265,7 +267,7 @@ function vHome() {
   const days = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
   const today = (new Date().getDay() + 6) % 7;
   return `
-  <div class="top"><div><small>${esc(greet)}${p.name ? ', ' + esc(p.name) : ''}</small><h1 class="wm">BEAST MODE</h1></div><span class="hbear" aria-hidden="true">${BEAR}</span></div>
+  <div class="top"><div><small>${esc(greet)}${p.name ? ', ' + esc(p.name) : ''}</small><h1 class="wm">BEAST MODE</h1></div><span class="hbear" aria-hidden="true">${logoImg()}</span></div>
   ${S.active ? `<div class="card" style="border-color:var(--lime)"><div class="row between"><div><b>Entrenamiento en curso</b><div class="note">Empezado ${fdate(S.active.startedAt, {hour:'2-digit', minute:'2-digit'})} · ${S.active.pausedAt ? 'en pausa' : 'activo'}</div></div><button class="btn pri" data-act="resume">${I.play}Reanudar</button></div></div>` : ''}
   ${playerCard()}
   <section class="card hero" style="padding:20px">
@@ -871,7 +873,7 @@ function vProfile() {
   const p = S.profile;
   const ch = (k, v, l, on) => `<button class="chip ${on ? 'on' : ''}" data-act="pf" data-k="${k}" data-v="${v}">${l}</button>`;
   return `<div class="top"><div><h1>Perfil</h1></div></div>
-  <section class="card"><h3>Tema</h3><div class="grid3">${Object.entries(THEMES).map(([k, t]) => `<button class="themec ${(p.theme || 'lima') === k ? 'on' : ''}" data-act="theme" data-v="${k}" style="background:${t.bg};border-color:${(p.theme || 'lima') === k ? t.a : t.s};font-family:${t.f},system-ui"><span style="display:flex;gap:5px;margin-bottom:10px"><i style="background:${t.a}"></i><i style="background:${t.s}"></i><i style="background:${t.ink}"></i></span><b style="color:${t.ink}">${t.n}</b><span class="tbtn" style="background:${t.a};color:${k === 'lima' ? '#0b0b0c' : k === 'ajax' ? '#fff' : '#2a0a1d'}">Aa</span></button>`).join('')}</div></section>
+  <section class="card"><h3>Tema</h3><div class="grid3">${Object.entries(THEMES).map(([k, t]) => `<button class="themec ${(p.theme || 'lima') === k ? 'on' : ''}" data-act="theme" data-v="${k}" style="background:${t.bg};border-color:${(p.theme || 'lima') === k ? t.a : t.s};font-family:${t.f},system-ui"><span style="display:flex;gap:5px;margin-bottom:10px"><i style="background:${t.a}"></i><i style="background:${t.s}"></i><i style="background:${t.ink}"></i></span><b style="color:${t.ink}">${t.n}</b><span class="tbtn" style="background:${t.a};color:${k === 'lima' ? '#0b0b0c' : '#fff'}">Aa</span></button>`).join('')}</div></section>
   <button class="btn block" data-act="retest" style="margin-bottom:12px">${ti('target-arrow', 22)}Repetir test y rehacer plan</button>
   <section class="card"><h3>Datos personales</h3>
     <label class="f"><span>Nombre</span><input id="p-name" value="${esc(p.name)}" placeholder="Tu nombre" autocomplete="given-name"></label>

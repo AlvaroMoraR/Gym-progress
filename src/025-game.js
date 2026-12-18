@@ -5,7 +5,7 @@ const DAY = GP.DAY, ws = GP.weekStart;
 
 /* ---------- Levels ---------- */
 const TITLES = [[1,'Novato'],[5,'Constante'],[10,'Atleta'],[15,'Guerrero'],[20,'Titán'],[30,'Leyenda']];
-const cost = L => 300 + 150 * (L - 1);
+const cost = L => 500 + 250 * (L - 1) + 20 * (L - 1) ** 2;
 function level(xp) {
   let L = 1, base = 0;
   while (xp >= base + cost(L)) { base += cost(L); L++; }
