@@ -1,4 +1,4 @@
-# Gym Progress
+# BEAST MODE
 
 Entrenador personal adaptativo en forma de PWA: sesiones Full Body generadas según tiempo, energía, sueño y molestias; plan progresivo de 8 semanas; modo entrenamiento con temporizadores; seguimiento corporal; XP, niveles, retos semanales, metas e hitos.
 
