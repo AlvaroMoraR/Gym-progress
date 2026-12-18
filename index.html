@@ -245,6 +245,33 @@ nav#nav button.on{color:var(--lime)}
 .itile.on span{background:var(--lime);border-color:var(--lime);color:var(--onlime);box-shadow:0 6px 20px color-mix(in srgb,var(--lime) 30%,transparent)}
 .itile.on small{color:var(--ink)}
 .alpha{font-size:13px;font-weight:800;color:var(--lime);padding:10px 0 2px!important;border-top:0!important}
+:root{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter}
+.card{border:0;border-radius:22px;padding:18px;background:var(--s1)}
+.top{margin:10px 0 22px}.top h1{font-size:34px;font-weight:700;letter-spacing:-.025em}
+#app h2,.sheet h2,#wo h2,.stat b,.big,.stepper b{font-weight:700!important}
+.card h3{font-size:17px;font-weight:600;margin-bottom:12px}
+.card h3 span{font-size:14px}
+.list>*{border-top-color:color-mix(in srgb,var(--line) 70%,transparent)}
+.hero{background:linear-gradient(160deg,color-mix(in srgb,var(--lime) 13%,var(--s1)),var(--s1) 65%);border:0}
+.hero::before{display:none}
+.hsub{margin:2px 0 18px;color:var(--mut);font-size:16px}
+.btn.pri.glow{animation:none}
+.ambient{opacity:.55}
+.player{border:0;background:var(--s1)}
+.chip2{border:0}
+.chal{background:transparent;padding:4px 0}
+.chal.ok{background:transparent}
+.goal{background:var(--s2)}
+.badge.on .bi{box-shadow:none}
+.bigbadge.on{box-shadow:0 0 30px color-mix(in srgb,var(--lime) 25%,transparent)}
+.itile span{border:0}.itile.on span{box-shadow:none}
+.isec{font-size:12px;color:var(--dim);font-weight:600}
+input,select,textarea{border:0;background:var(--s2)}
+.chip{border:0}
+.btn.ghost{border:0;background:var(--s2)}
+.stepper{border:0}
+.ghostl{border:0;background:var(--s2)}
+:root[data-gp=ajax]{--font:Roboto}:root[data-gp=aurora]{--font:Nunito}
 </style>
 <script>
 /* ===================== ENGINE (pure logic, no DOM) ===================== */
@@ -991,7 +1018,7 @@ const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const now = () => Date.now();
 const cssv = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim() || '#c8f73a';
 const THEMES = {
-  lima:   {n:'Lima', d:'Negro y verde lima', bg:'#0b0b0c', s:'#1d1d20', a:'#c8f73a', ink:'#f3f3f1', f:'Inter'},
+  lima:   {n:'Lima', d:'Negro y verde lima', bg:'#0b0b0c', s:'#1d1d20', a:'#c8f73a', ink:'#f3f3f1', f:'-apple-system,Inter'},
   ajax:   {n:'AJAX', d:'Negro, blanco y rojo AJAX', bg:'#000000', s:'#1a1b1e', a:'#e3001b', ink:'#ffffff', f:'Roboto'},
   aurora: {n:'Rosa', d:'Ciruela y rosa luminoso', bg:'#130d18', s:'#271c30', a:'#ff8fc8', ink:'#fdf2f8', f:'Nunito'}
 };
@@ -1228,13 +1255,13 @@ function vHome() {
   const days = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
   const today = (new Date().getDay() + 6) % 7;
   return `
-  <div class="top"><div><small>${esc(greet)}${p.name ? ', ' + esc(p.name) : ''}</small><h1>Gym Progress</h1></div><span class="pill l">Sem. ${Math.min(nx.week, 8)}${nx.week > 8 ? '+' : ''} · ${esc(nx.phase.name)}</span></div>
+  <div class="top"><div><small>${esc(greet)}${p.name ? ', ' + esc(p.name) : ''}</small><h1>Gym Progress</h1></div></div>
   ${S.active ? `<div class="card" style="border-color:var(--lime)"><div class="row between"><div><b>Entrenamiento en curso</b><div class="note">Empezado ${fdate(S.active.startedAt, {hour:'2-digit', minute:'2-digit'})} · ${S.active.pausedAt ? 'en pausa' : 'activo'}</div></div><button class="btn pri" data-act="resume">${I.play}Reanudar</button></div></div>` : ''}
   ${playerCard()}
   <section class="card hero" style="padding:20px">
     <div class="phase">Próximo entrenamiento</div>
     <h2 style="font-size:28px;font-weight:800;margin-bottom:8px">${esc(nx.title)}</h2>
-    <p class="note" style="margin:0 0 16px;color:#c9c9c4">${esc(nx.text)}</p>
+    <p class="hsub">${nx.kind === 'fullbody' ? `${/Vuelta tras (\d+)/.test(nx.text) ? `Vuelta tras ${nx.text.match(/Vuelta tras (\d+)/)[1]} días · ` : ''}${nx.minutes} min · ${esc(nx.phase.name)}` : nx.kind === 'descanso' ? 'Hoy toca recuperar' : 'Mejor algo corto y suave'}</p>
     <button class="btn pri xl block glow" data-act="start">${I.play}Iniciar entrenamiento</button>
   </section>
   ${challengesCard()}
@@ -1244,10 +1271,10 @@ function vHome() {
     <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center">${days.map((d, i) => `<div><div style="width:34px;height:34px;margin:0 auto 4px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;${wk.days.has(i) ? 'background:var(--lime);color:var(--onlime)' : (p.days || []).includes(i) ? 'border:1.5px dashed #4a4a50;color:var(--mut)' : 'background:var(--s2);color:var(--dim)'};${i === today ? 'outline:2px solid var(--ink);outline-offset:2px' : ''}">${d}</div></div>`).join('')}</div>
   </section>
   <div class="grid2">
-    <div class="card stat"><small>Entrenamientos</small><b data-count="${S.sessions.length}">${S.sessions.length}</b><small>completados</small></div>
-    <div class="card stat"><small>Esta semana</small><b><span data-count="${wk.min}">${wk.min}</span><span style="font-size:15px"> min</span></b><small>de actividad</small></div>
-    <div class="card stat"><small>Racha</small><b data-count="${weekStreak()}">${weekStreak()}</b><small>semanas seguidas</small></div>
-    <div class="card stat"><small>Tiempo total</small><b>${(total / 60).toLocaleString('es-ES', {maximumFractionDigits: 1})}<span style="font-size:15px"> h</span></b><small>entrenando</small></div>
+    <div class="card stat"><small>Entrenamientos</small><b data-count="${S.sessions.length}">${S.sessions.length}</b></div>
+    <div class="card stat"><small>Esta semana</small><b><span data-count="${wk.min}">${wk.min}</span><span style="font-size:15px"> min</span></b></div>
+    <div class="card stat"><small>Racha</small><b data-count="${weekStreak()}">${weekStreak()}</b></div>
+    <div class="card stat"><small>Tiempo total</small><b>${(total / 60).toLocaleString('es-ES', {maximumFractionDigits: 1})}<span style="font-size:15px"> h</span></b></div>
   </div>
   <section class="card">
     <h3>Peso corporal <span>${lastW != null ? `${U.bw(lastW)} ${U.wu()}${firstW != null ? ` · ${lastW - firstW <= 0 ? '' : '+'}${U.bw(lastW - firstW)}` : ''}` : 'sin registros'}</span></h3>
@@ -1257,7 +1284,7 @@ function vHome() {
   <section class="card">
     <h3>Resumen de actividad <span>minutos / semana</span></h3>
     ${bars(four)}
-    ${last ? `<div class="note" style="margin-top:14px">Última sesión: <b style="color:var(--ink)">${fdate(last.date, {weekday:'long', day:'numeric', month:'short'})}</b> · ${Math.round(last.dur)} min · ${last.exercises.filter(e => !e.skipped).length} ejercicios${last.cardio ? ` · ${esc(G.EXM[last.cardio.machine].n)} ${last.cardio.min} min` : ''}</div>` : '<div class="note" style="margin-top:14px">Aún no has entrenado. Tu primera sesión será de adaptación: pesos cómodos y técnica.</div>'}
+    ${last ? `<div class="note" style="margin-top:14px">Última · ${fdate(last.date, {weekday:'short', day:'numeric', month:'short'})} · ${Math.round(last.dur)} min</div>` : ''}
   </section>`;
 }
 after.home = () => {
@@ -1276,20 +1303,20 @@ function vTrain() {
     return `<button class="row between" style="width:100%;text-align:left" data-act="exInfo" data-id="${id}"><div class="row" style="gap:12px"><div style="width:58px;flex:none;background:var(--s2);border-radius:12px;padding:2px">${G.demoSVG(ex.p)}</div><div><b style="font-size:15px">${esc(ex.n)}</b><div class="note">${ex.k === 'time' ? (logs[0] ? `Mejor: ${Math.max(...logs[0].sets.map(x => x.r || 0))} s` : `${ph.plank} s`) : lw != null ? `Último: ${U.w(lw)} ${U.wu()}${r.w != null ? ` → ${U.w(r.w)}` : ''}` : 'Sin registros'}</div></div></div>${tag}</button>`;
   }).join('');
   return `
-  <div class="top"><div><small>Plan de 8 semanas</small><h1>Entrenar</h1></div></div>
+  <div class="top"><div><h1>Entrenar</h1></div></div>
   <button class="btn pri xl block" data-act="start" style="margin-bottom:10px">${I.play}Nuevo entrenamiento</button>
   <button class="btn ghost block" data-act="startCardio" style="margin-bottom:16px">Solo cardio</button>
   <section class="card">
     <h3>Fase actual <span>semana ${Math.min(wkN, 8)}${wkN > 8 ? '+' : ''} de 8</span></h3>
     <div style="display:grid;grid-template-columns:repeat(8,1fr);gap:4px;margin-bottom:12px">${Array.from({length: 8}, (_, i) => `<div style="height:8px;border-radius:9px;background:${i < wkN - 1 ? 'var(--lime)' : i === wkN - 1 ? 'var(--ink)' : 'var(--s3)'}"></div>`).join('')}</div>
     <b style="font-size:18px">${esc(ph.name)}</b>
-    <p class="note" style="margin:4px 0 12px">${esc(ph.desc)}</p>
+    <div style="height:12px"></div>
     <div class="grid3">
       <div class="stat"><small>Series</small><b style="font-size:20px">${ph.sets}</b></div>
       <div class="stat"><small>Repeticiones</small><b style="font-size:20px">${ph.lo}–${ph.hi}</b></div>
       <div class="stat"><small>En reserva</small><b style="font-size:20px">${ph.rir} reps</b></div>
     </div>
-    <p class="note" style="margin:12px 0 0">Nunca al fallo en esta fase: termina cada serie sabiendo que podrías hacer ${ph.rir} repeticiones más. Las fases avanzan por semanas en las que entrenas; tras más de 3 semanas sin entrenar, retrocedes dos.</p>
+    <p class="note" style="margin:12px 0 0">Nunca al fallo.</p>
   </section>
   <section class="card">
     <h3>Las 8 semanas</h3>
@@ -1316,7 +1343,7 @@ function openCheckin(type = 'full') {
 }
 function drawCheckin() {
   const scale = (k, labels) => `<div class="grid3" style="grid-template-columns:repeat(5,1fr);gap:6px">${[1, 2, 3, 4, 5].map(v => `<button class="chip ${ck[k] === v ? 'on' : ''}" style="justify-content:center;flex-direction:column;min-height:54px;padding:4px;border-radius:12px" data-ck="${k}" data-v="${v}"><b style="font-size:16px">${v}</b><span style="font-size:10px;font-weight:600">${labels[v - 1]}</span></button>`).join('')}</div>`;
-  sheet(`<h2>${ck.type === 'cardio' ? 'Sesión de cardio' : '¿Cómo llegas hoy?'}</h2><p class="note" style="margin:0 0 14px">La sesión se adapta a tus respuestas.</p>
+  sheet(`<h2>${ck.type === 'cardio' ? 'Sesión de cardio' : '¿Cómo llegas hoy?'}</h2>
   <label class="f"><span>Tiempo disponible</span><div class="seg">${[20, 30, 45, 60].map(m => `<button class="${ck.minutes === m ? 'on' : ''}" data-ck="minutes" data-v="${m}">${m} min</button>`).join('')}</div></label>
   <label class="f"><span>Nivel de energía</span>${scale('energy', ['Agotado', 'Bajo', 'Normal', 'Bueno', 'Genial'])}</label>
   <label class="f"><span>Calidad del sueño</span>${scale('sleep', ['Pésimo', 'Malo', 'Regular', 'Bueno', 'Excelente'])}</label>
@@ -1421,7 +1448,7 @@ function drawWO() {
   W().innerHTML = `<div class="wtop"><button class="ib" data-act="woMenu" aria-label="Opciones">${I.x}</button><div class="bar"><i style="width:${pct}%"></i></div><span class="xpchip" data-tick="xp">${liveXp()} XP</span><span data-tick="clock" style="font-weight:700;font-variant-numeric:tabular-nums;min-width:44px;text-align:right">${mmss(elapsed())}</span>${A.phase !== 'summary' ? `<button class="ib" data-act="pause" aria-label="Pausar">${I.pause}</button>` : ''}</div>
   <div class="wbody">${body}</div><div class="wfoot">${foot}</div>
   ${A.restEnd && A.phase === 'strength' ? woRest() : ''}
-  ${A.pausedAt ? `<div class="paused"><div class="phase">En pausa</div><div class="big" data-tick="clock">${mmss(elapsed())}</div><p class="note" style="text-align:center">Los temporizadores están detenidos. Puedes cerrar la app: el entrenamiento se conserva.</p><button class="btn pri xl block" style="max-width:340px" data-act="resumeT">${I.play}Reanudar</button><button class="btn block" style="max-width:340px" data-act="finishNow">Terminar y guardar lo hecho</button><button class="btn dan block" style="max-width:340px" data-act="discard">Descartar entrenamiento</button></div>` : ''}`;
+  ${A.pausedAt ? `<div class="paused"><div class="phase">En pausa</div><div class="big" data-tick="clock">${mmss(elapsed())}</div><p class="note" style="text-align:center">Se conserva aunque cierres la app.</p><button class="btn pri xl block" style="max-width:340px" data-act="resumeT">${I.play}Reanudar</button><button class="btn block" style="max-width:340px" data-act="finishNow">Terminar y guardar lo hecho</button><button class="btn dan block" style="max-width:340px" data-act="discard">Descartar entrenamiento</button></div>` : ''}`;
 }
 
 function woTimed() {
@@ -1446,7 +1473,7 @@ function curLog() { return A.log[A.ex]; }
 function woStrength() {
   const L = curLog(), ex = G.EXM[L.id], s = L.sets[A.set], n = A.log.length;
   if (A.askRpe) return [`<div class="phase">Fuerza · ${A.ex + 1}/${n}</div><h2 style="font-size:26px;font-weight:800">${esc(ex.n)}</h2>
-    <p class="note" style="margin:6px 0 16px">¿Cómo de exigente ha sido? Esto decide la carga de la próxima vez.</p>
+    <p class="note" style="margin:6px 0 16px">¿Cómo ha ido?</p>
     <div style="display:grid;gap:10px">${[[6, 'Fácil', 'Me sobraban 4+ repeticiones'], [7, 'Moderado', 'Me sobraban 3'], [8, 'Duro', 'Me sobraban 1–2'], [9.5, 'Muy duro', 'Casi al fallo']].map(([v, t, d]) => `<button class="btn block" style="justify-content:space-between;min-height:62px;padding:0 18px" data-act="rpe" data-v="${v}"><span>${t}</span><span class="note">${d}</span></button>`).join('')}</div>`, ''];
   const tm = L.target.kind === 'time';
   const timer = A.timeRun;
@@ -1614,7 +1641,7 @@ function swapSheet() {
   const L = curLog(), ex = G.EXM[L.id], orig = G.EXM[L.from || L.id];
   const ids = [...new Set([...orig.alt, ...ex.alt, ...(L.from ? [L.from] : [])])].filter(id => id !== L.id);
   const zones = A.plan.zones || [];
-  sheet(`<h2>Cambiar ejercicio</h2><p class="note" style="margin:0 0 12px">¿Máquina ocupada? Elige una alternativa que trabaje lo mismo.</p>
+  sheet(`<h2>Cambiar ejercicio</h2>
   <div class="list">${ids.map(id => { const e = G.EXM[id], bad = e.z.some(z => zones.includes(z)), noEq = S.profile.equipment[e.e] === false; return `<button class="row between" style="width:100%;text-align:left" data-act="doSwap" data-id="${id}"><div class="row" style="gap:12px"><div style="width:56px;flex:none;background:var(--s2);border-radius:10px">${G.demoSVG(e.p)}</div><div><b>${esc(e.n)}</b><div class="note">${esc(G.EQ_LABEL[e.e])} · ${esc(e.g)}${bad ? ' · <span class="red">carga una zona con dolor</span>' : ''}${noEq ? ' · <span class="amb">no está en tu equipamiento</span>' : ''}</div></div></div>${I.chev.replace('<svg', '<svg width="20" height="20"')}</button>`; }).join('')}</div>`);
 }
 function doSwap(id) {
@@ -1631,7 +1658,7 @@ function doSwap(id) {
 /* ======================= PROGRESS ======================= */
 function vProgress() {
   const t = sub.progress;
-  return `<div class="top"><div><small>Tu evolución</small><h1>Progreso</h1></div></div>
+  return `<div class="top"><div><h1>Progreso</h1></div></div>
   <div class="seg" style="margin-bottom:14px">${[['logros', 'Logros'], ['cuerpo', 'Cuerpo'], ['historial', 'Historial'], ['stats', 'Datos']].map(([k, l]) => `<button class="${t === k ? 'on' : ''}" data-act="pTab" data-v="${k}">${l}</button>`).join('')}</div>
   ${t === 'logros' ? vAchievements() : t === 'cuerpo' ? vBody() : t === 'historial' ? vHistory() : vStats()}`;
 }
@@ -1646,7 +1673,7 @@ function vBody() {
     <div class="card stat"><small>FC en reposo</small><b style="font-size:22px">${last('hr') ? last('hr').hr + ' ppm' : '—'}</b></div>
     <div class="card stat"><small>Energía · sueño</small><b style="font-size:22px">${last('energy') ? last('energy').energy : '—'} · ${last('sleep') ? last('sleep').sleep : '—'}</b><small>de 5</small></div>
   </div>
-  <p class="note" style="margin:0 0 12px">El peso fluctúa por agua y comida. Mira la tendencia junto con el perímetro abdominal, la energía y las cargas: si la cintura baja y las cargas suben, vas bien aunque la báscula se mueva poco.</p>
+  <p class="note" style="margin:0 0 12px">Mira la tendencia, no el día a día.</p>
   <div class="seg" style="margin-bottom:12px">${[['sem', 'Semanal'], ['mes', 'Mensual'], ['todo', 'Registros']].map(([k, l]) => `<button class="${sub.bodyRange === k ? 'on' : ''}" data-act="bRange" data-v="${k}">${l}</button>`).join('')}</div>
   <section class="card"><h3>Peso <span>${U.wu()}</span></h3><div id="cW"></div></section>
   <section class="card"><h3>Perímetro abdominal <span>${U.lu()}</span></h3><div id="cWa"></div></section>
@@ -1805,10 +1832,10 @@ function vLibrary() {
   const eqs = ['Todos', ...Object.keys(G.EQ_LABEL).sort((a, b) => G.EQ_LABEL[a].localeCompare(G.EQ_LABEL[b], 'es'))];
   const tile = (act, v, ico, label, on) => `<button class="itile ${on ? 'on' : ''}" data-act="${act}" data-v="${esc(v)}" aria-pressed="${on}" title="${esc(label)}"><span>${libIco(ico)}</span><small>${esc(label)}</small></button>`;
   const all = [...G.EX].sort(byName);
-  return `<div class="top"><div><small>${G.EX.length} ejercicios · A–Z</small><h1>Ejercicios</h1></div></div>
-  <label class="f"><span>Ir a un ejercicio</span><select id="exPick"><option value="">Elige de la A a la Z…</option>${all.map(e => `<option value="${e.id}">${esc(e.n)}</option>`).join('')}</select></label>
-  <input id="libQ" type="search" placeholder="Buscar ejercicio o músculo" value="${esc(sub.libQ)}" style="margin-bottom:14px">
-  <div class="isec">Grupo muscular</div>
+  return `<div class="top"><div><h1>Ejercicios</h1></div></div>
+  <select id="exPick" aria-label="Ir a un ejercicio" style="margin-bottom:10px"><option value="">Todos los ejercicios A–Z</option>${all.map(e => `<option value="${e.id}">${esc(e.n)}</option>`).join('')}</select>
+  <input id="libQ" type="search" placeholder="Buscar" value="${esc(sub.libQ)}" style="margin-bottom:14px">
+  <div class="isec">Músculo</div>
   <div class="itiles">${groups.map(g => tile('libG', g, g, g, sub.libG === g)).join('')}</div>
   <div class="isec">Material</div>
   <div class="itiles">${eqs.map(g => tile('libE', g, g === 'Todos' ? 'Todos' : g, g === 'Todos' ? 'Todo' : G.EQ_LABEL[g], sub.libE === g)).join('')}</div>
@@ -1819,9 +1846,9 @@ function vLibrary() {
 const libList = list => {
   if (!list.length) return '<div class="empty">Ningún ejercicio coincide.</div>';
   let last = '';
-  return `<div class="note" style="margin:4px 0 8px">${list.length} ejercicio${list.length > 1 ? 's' : ''}</div><div class="card"><div class="list">${list.map(e => {
+  return `<div class="card"><div class="list">${list.map(e => {
     const L = norm(e.n[0]).toUpperCase(), head = L !== last ? (last = L, `<div class="alpha">${L}</div>`) : '';
-    return `${head}<button class="row between" style="width:100%;text-align:left" data-act="exInfo" data-id="${e.id}"><div class="row" style="gap:12px"><div style="width:58px;flex:none;background:var(--s2);border-radius:12px;padding:2px">${G.demoSVG(e.p)}</div><div><b style="font-size:15px">${esc(e.n)}</b><div class="note row" style="gap:6px;margin-top:2px"><span class="lime" style="display:inline-flex">${libIco(e.g, 15)}</span>${esc(e.g)} · <span style="display:inline-flex">${libIco(e.e, 15)}</span>${esc(G.EQ_LABEL[e.e])}</div></div></div>${I.chev.replace('<svg', '<svg width="18" height="18"')}</button>`;
+    return `${head}<button class="row between" style="width:100%;text-align:left" data-act="exInfo" data-id="${e.id}"><div class="row" style="gap:12px"><div style="width:58px;flex:none;background:var(--s2);border-radius:12px;padding:2px">${G.demoSVG(e.p)}</div><div><b style="font-size:15px">${esc(e.n)}</b><div class="note">${esc(e.g)}</div></div></div>${I.chev.replace('<svg', '<svg width="18" height="18"')}</button>`;
   }).join('')}</div></div>`;
 };
 function exSheet(id) {
@@ -1833,7 +1860,7 @@ function exSheet(id) {
   <p style="margin:0 0 14px"><b>Músculos:</b> <span class="mut">${esc(e.m)}</span></p>
   <h3 style="font-size:16px;margin-bottom:8px">Técnica</h3><ol style="margin:0 0 14px;padding-left:20px;line-height:1.55">${e.t.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
   <h3 style="font-size:16px;margin-bottom:8px">Errores habituales</h3><ul style="margin:0 0 14px;padding-left:20px;line-height:1.55;color:#e8b8b4">${e.x.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
-  ${e.k !== 'cardio' ? `<h3 style="font-size:16px;margin-bottom:8px">Series y repeticiones</h3><p class="note" style="margin:0 0 14px">Según la fase: ${G.PHASES.map(p => `${p.weeks}: ${p.sets}×${e.k === 'time' ? p.plank + ' s' : p.lo + '–' + p.hi}`).join(' · ')}. Siempre con repeticiones en reserva, nunca al fallo.</p>` : ''}
+  ${e.k !== 'cardio' ? `<h3 style="font-size:16px;margin-bottom:8px">Series y repeticiones</h3><p class="note" style="margin:0 0 14px">Según la fase: ${G.PHASES.map(p => `${p.weeks}: ${p.sets}×${e.k === 'time' ? p.plank + ' s' : p.lo + '–' + p.hi}`).join(' · ')}.</p>` : ''}
   <h3 style="font-size:16px;margin-bottom:8px">Si está ocupado</h3><div class="row wrap" style="gap:8px;margin-bottom:14px">${e.alt.map(a => `<button class="chip" data-act="exInfo" data-id="${a}">${esc(G.EXM[a].n)}</button>`).join('')}</div>
   ${logs.length ? `<h3 style="font-size:16px;margin-bottom:8px">Tu historial ${pr ? `<span>récord ${pr.kind === 'time' ? pr.r + ' s' : U.w(pr.w) + ' ' + U.wu() + ' × ' + pr.r}</span>` : ''}</h3><div class="list">${logs.slice(0, 6).map(l => `<div class="row between"><span class="mut" style="font-size:14px">${fdate(l.date)}</span><span style="font-size:14px">${l.sets.filter(x => x.done).map(x => l.target.kind === 'time' ? x.r + 's' : (x.w != null ? U.w(x.w) + '×' : '') + x.r).join(' · ')}</span></div>`).join('')}</div>` : ''}`);
 }
@@ -1842,14 +1869,14 @@ function exSheet(id) {
 function vProfile() {
   const p = S.profile;
   const ch = (k, v, l, on) => `<button class="chip ${on ? 'on' : ''}" data-act="pf" data-k="${k}" data-v="${v}">${l}</button>`;
-  return `<div class="top"><div><small>Ajustes</small><h1>Perfil</h1></div></div>
+  return `<div class="top"><div><h1>Perfil</h1></div></div>
   <section class="card"><h3>Tema</h3><div class="grid3">${Object.entries(THEMES).map(([k, t]) => `<button class="themec ${(p.theme || 'lima') === k ? 'on' : ''}" data-act="theme" data-v="${k}" style="background:${t.bg};border-color:${(p.theme || 'lima') === k ? t.a : t.s};font-family:${t.f},system-ui"><span style="display:flex;gap:5px;margin-bottom:10px"><i style="background:${t.a}"></i><i style="background:${t.s}"></i><i style="background:${t.ink}"></i></span><b style="color:${t.ink}">${t.n}</b><small style="color:${t.ink};opacity:.65">${t.d}</small><span class="tbtn" style="background:${t.a};color:${k === 'lima' ? '#0b0b0c' : k === 'ajax' ? '#fff' : '#2a0a1d'}">Aa</span></button>`).join('')}</div></section>
   <section class="card"><h3>Datos personales</h3>
     <label class="f"><span>Nombre</span><input id="p-name" value="${esc(p.name)}" placeholder="Tu nombre" autocomplete="given-name"></label>
     <div class="grid3"><label class="f"><span>Edad</span><input id="p-age" type="number" inputmode="numeric" value="${p.age ?? ''}"></label>
     <label class="f"><span>Altura (cm)</span><input id="p-height" type="number" inputmode="numeric" value="${p.height ?? ''}"></label>
     <label class="f"><span>Peso inicial (${U.wu()})</span><input id="p-weightStart" type="number" inputmode="decimal" step="0.1" value="${p.weightStart != null ? U.bw(p.weightStart).replace(',', '.') : ''}"></label></div>
-    ${p.height && p.weightStart ? `<p class="note" style="margin:0">IMC inicial orientativo: ${(p.weightStart / ((p.height / 100) ** 2)).toFixed(1)}. Úsalo solo como referencia; el perímetro abdominal y la condición física dicen más.</p>` : ''}
+    
   </section>
   <section class="card"><h3>Objetivo</h3><div class="row wrap" style="gap:8px">${[['grasa', 'Perder grasa'], ['forma', 'Condición física'], ['resistencia', 'Resistencia'], ['mantener', 'Mantener masa muscular']].map(([v, l]) => ch('goal', v, l, p.goal === v)).join('')}</div></section>
   <section class="card"><h3>Entrenamiento</h3>
@@ -1858,21 +1885,20 @@ function vProfile() {
     <label class="f"><span>Días preferentes (orientativos, no obligatorios)</span><div class="row" style="gap:6px">${['L', 'M', 'X', 'J', 'V', 'S', 'D'].map((d, i) => `<button class="chip ${p.days.includes(i) ? 'on' : ''}" style="flex:1;justify-content:center;padding:0" data-act="pf" data-k="days" data-v="${i}">${d}</button>`).join('')}</div></label>
     <label class="f"><span>Cardio preferido</span><div class="row wrap" style="gap:8px">${G.CARDIO.map(m => ch('cardioPref', m, G.EXM[m].n, p.cardioPref === m)).join('')}</div></label>
   </section>
-  <section class="card"><h3>Equipamiento disponible</h3><div class="row wrap" style="gap:8px">${Object.entries(G.EQ_LABEL).map(([k, l]) => ch('equipment', k, l, p.equipment[k] !== false)).join('')}</div><p class="note" style="margin:10px 0 0">Si desactivas un tipo, la app usará alternativas con el material disponible.</p></section>
-  <section class="card"><h3>Lesiones o limitaciones</h3><div class="row wrap" style="gap:8px">${Object.entries(G.ZONES).map(([k, l]) => ch('limits', k, l, p.limits.includes(k))).join('')}</div><p class="note" style="margin:10px 0 0">Los ejercicios que cargan estas zonas se sustituyen siempre. Ante cualquier lesión, sigue las indicaciones de tu profesional sanitario.</p></section>
+  <section class="card"><h3>Equipamiento disponible</h3><div class="row wrap" style="gap:8px">${Object.entries(G.EQ_LABEL).map(([k, l]) => ch('equipment', k, l, p.equipment[k] !== false)).join('')}</div></section>
+  <section class="card"><h3>Lesiones o limitaciones</h3><div class="row wrap" style="gap:8px">${Object.entries(G.ZONES).map(([k, l]) => ch('limits', k, l, p.limits.includes(k))).join('')}</div><p class="note" style="margin:10px 0 0">Se sustituyen automáticamente.</p></section>
   <section class="card"><h3>Unidades, sonidos y avisos</h3>
     <label class="f"><span>Unidades</span><div class="seg"><button class="${p.units === 'kg' ? 'on' : ''}" data-act="pf" data-k="units" data-v="kg">kg · cm · km</button><button class="${p.units === 'lb' ? 'on' : ''}" data-act="pf" data-k="units" data-v="lb">lb · in · mi</button></div></label>
     ${[['sound', 'Avisos sonoros'], ['vibrate', 'Vibración'], ['notify', 'Notificación al terminar el descanso']].map(([k, l]) => `<div class="row between" style="padding:8px 0"><span>${l}</span><button class="chip ${p[k] ? 'on' : ''}" data-act="pf" data-k="${k}" data-v="t" style="min-width:64px;justify-content:center">${p[k] ? 'Sí' : 'No'}</button></div>`).join('')}
     <button class="btn ghost block" style="margin-top:6px" data-act="testBeep">Probar aviso</button>
-    <p class="note" style="margin:10px 0 0">La vibración funciona en Android; Safari en iPhone no la permite. El sonido requiere que el modo silencio esté desactivado.</p>
   </section>
   <section class="card"><h3>Datos <span>${esc(Store.kind)}</span></h3>
-    <p class="note" style="margin:0 0 12px">Todo se guarda solo en este dispositivo, sin registro. Exporta una copia de vez en cuando.</p>
+    <p class="note" style="margin:0 0 12px">Solo en este dispositivo.</p>
     <div class="grid2"><button class="btn" data-act="export">Exportar</button><button class="btn" data-act="import">Importar</button></div>
     <button class="btn ghost block" style="margin-top:8px" data-act="resetProg">Reiniciar fase de 8 semanas</button>
     <button class="btn dan block" style="margin-top:8px" data-act="wipe">Borrar todos los datos</button>
   </section>
-  <p class="note" style="text-align:center">Gym Progress · las recomendaciones son orientativas y no sustituyen el consejo médico.</p>`;
+  <p class="note" style="text-align:center">Orientativo · no sustituye consejo médico</p>`;
 }
 after.profile = () => {
   const bind = (id, k, f) => { const el = $('#' + id); el && el.addEventListener('change', () => { const v = f(el.value); S.profile[k] = v; save(); toast('Guardado'); if (k === 'weightStart' || k === 'height') render(); }); };
@@ -1889,7 +1915,7 @@ async function exportData() {
   sheet(`<h2>Exportar datos</h2><p class="note" style="margin:0 0 12px">${S.sessions.length} sesiones, ${S.body.length} registros corporales y ${Object.keys(photos).length} fotos · ${(data.length / 1024).toFixed(0)} KB.</p>
   <button class="btn pri xl block" data-act="dl">Descargar archivo</button>
   <button class="btn block" style="margin-top:8px" data-act="copyJson">Copiar al portapapeles</button>
-  <p class="note" style="margin:10px 0 0">Si la descarga no se inicia (algunos visores la bloquean), usa Copiar y pega el texto en una nota o archivo.</p>`, el => {
+  <p class="note" style="margin:10px 0 0">Si no se descarga, usa Copiar.</p>`, el => {
     el.querySelector('[data-act="dl"]').addEventListener('click', e => { e.stopPropagation(); try { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], {type: 'application/json'})); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500); toast('Si no se descarga, usa Copiar'); } catch { toast('Descarga bloqueada: usa Copiar'); } });
     el.querySelector('[data-act="copyJson"]').addEventListener('click', async e => { e.stopPropagation(); try { await navigator.clipboard.writeText(data); toast('Copiado'); } catch { toast('No se pudo copiar'); } });
   });
@@ -1996,7 +2022,7 @@ function playerCard() {
         <div style="font-size:13px;color:var(--lime);font-weight:700">${esc(lv.title)}</div>
         <div style="font-size:22px;font-weight:800;letter-spacing:-.02em">${esc(S.profile.name || 'Tu perfil')}</div>
         <div class="bar" style="margin:8px 0 6px"><i style="width:${lv.pct * 100}%"></i></div>
-        <div class="note"><b style="color:var(--ink)" data-count="${lv.into}">${fmtN(lv.into)}</b> / ${fmtN(lv.need)} XP · ${fmtN(lv.need - lv.into)} para nivel ${lv.level + 1}</div>
+        <div class="note"><b style="color:var(--ink)" data-count="${lv.into}">${fmtN(lv.into)}</b> / ${fmtN(lv.need)} XP</div>
       </div>
     </div>
     <div class="row" style="gap:8px;margin-top:14px">
@@ -2036,7 +2062,7 @@ function vAchievements() {
   }).join('');
   const sortedB = [...GM.BADGES].sort((a, b) => (g.badges[b.id] ? 1 : 0) - (g.badges[a.id] ? 1 : 0) || (g.badges[b.id] || 0) - (g.badges[a.id] || 0));
   return `<section class="card"><h3>Metas <span>${Object.keys(g.goalsDone).length}/${goals.length} cumplidas</span></h3>
-    ${goals.length ? `<div style="display:grid;gap:10px">${goalCards}</div>` : '<p class="note" style="margin:0 0 4px">Define hacia dónde vas. Cada meta cumplida suma 150 XP.</p>'}
+    ${goals.length ? `<div style="display:grid;gap:10px">${goalCards}</div>` : ''}
     <div class="grid2" style="margin-top:12px"><button class="btn pri" data-act="addGoal">${I.plus}Nueva meta</button>${goals.length ? '<button class="btn ghost" data-act="xpInfo">Cómo sumar XP</button>' : '<button class="btn ghost" data-act="suggestGoals">Sugerir metas</button>'}</div></section>
   <section class="card"><h3>Hitos <span>${unlocked}/${GM.BADGES.length}</span></h3>
     <div class="bar" style="margin-bottom:14px"><i style="width:${unlocked / GM.BADGES.length * 100}%"></i></div>
@@ -2247,7 +2273,7 @@ window.addEventListener('claude:export', e => { try { e.detail.setRows('#app', S
   if (S.active) { resumeWO(); }
   if (!S.sessions.length && !S.body.length && !S.profile.welcomed) {
     S.profile.welcomed = true; save();
-    sheet(`<h2>Bienvenido a Gym Progress</h2><p class="note" style="margin:0 0 12px">Tu entrenador adaptativo. Sin días fijos: cuando vayas al gimnasio, pulsa <b style="color:var(--ink)">Iniciar entrenamiento</b>, responde cinco preguntas y la app crea la sesión.</p>
+    sheet(`<h2>Bienvenido a Gym Progress</h2><p class="note" style="margin:0 0 12px">Tu entrenador adaptativo. Sin días fijos.</p>
     <div class="list" style="margin-bottom:14px"><div><b>8 semanas progresivas</b><div class="note">Adaptación, consolidación, mejora y progresión. Siempre lejos del fallo.</div></div><div><b>Cargas inteligentes</b><div class="note">Sube, mantiene o baja según tus repeticiones, esfuerzo, fatiga y regularidad.</div></div><div><b>Todo en tu móvil</b><div class="note">Sin registro. Añádela a la pantalla de inicio para usarla como app.</div></div></div>
     <label class="f"><span>¿Cómo te llamas? (opcional)</span><input id="w-name" placeholder="Nombre" autocomplete="given-name"></label>
     <button class="btn pri xl block" data-act="welcomeOk">Empezar</button>`);
