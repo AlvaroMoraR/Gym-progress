@@ -1,0 +1,46 @@
+<style>
+/* ---------- Typography: fluid, impactful, never overflowing ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{text-rendering:optimizeLegibility}
+h1,h2,h3,b,strong,.btn,.chip,.pill,.note,p,small,span,label{overflow-wrap:break-word;hyphens:auto;-webkit-hyphens:auto}
+h1,h2,h3{text-wrap:balance}
+p,.note{text-wrap:pretty}
+.top{align-items:center}
+.top h1{font-size:clamp(28px,8.8vw,38px);font-weight:800;letter-spacing:-.035em;line-height:1}
+.top small{font-size:15px;font-weight:600}
+.wm{font-size:clamp(27px,8.6vw,38px)!important;font-weight:900!important;font-style:italic;letter-spacing:-.03em!important;line-height:.95!important;white-space:nowrap}
+.hbear{width:clamp(44px,13vw,56px);flex:none;color:var(--lime);filter:drop-shadow(0 0 14px color-mix(in srgb,var(--lime) 35%,transparent));animation:growl .5s 1s ease-in-out 1}
+.hbear svg{display:block;width:100%;height:auto}
+@keyframes growl{0%,100%{transform:rotate(0) scale(1)}25%{transform:rotate(-5deg) scale(1.08)}50%{transform:rotate(5deg) scale(1.1)}75%{transform:rotate(-3deg) scale(1.04)}}
+.hero h2{font-size:clamp(28px,9vw,40px)!important;font-weight:800!important;letter-spacing:-.035em;line-height:1}
+#app h2,.sheet h2{letter-spacing:-.025em;line-height:1.1}
+#wo h2{font-size:clamp(22px,7vw,30px)!important;letter-spacing:-.03em;line-height:1.08}
+.card h3{gap:10px;flex-wrap:wrap;line-height:1.2}
+.card h3 span{text-align:right;margin-left:auto}
+.stat b{font-size:clamp(22px,7vw,30px);font-weight:800!important;letter-spacing:-.045em;font-variant-numeric:tabular-nums;line-height:1.05}
+.stat small{display:block;line-height:1.2}
+.big{font-size:clamp(48px,17vw,76px);font-weight:800!important;letter-spacing:-.055em}
+.xpbig{font-size:clamp(42px,15vw,66px)!important;letter-spacing:-.05em}
+.stepper b{font-size:clamp(32px,11vw,46px);font-weight:800!important;letter-spacing:-.04em}
+.stepper{grid-template-columns:clamp(52px,16vw,64px) minmax(0,1fr) clamp(52px,16vw,64px)}
+.stepper button{height:clamp(54px,16vw,64px)}
+.btn{white-space:normal;text-align:center;line-height:1.15;padding:8px 16px;letter-spacing:-.01em}
+.btn.xl{font-size:clamp(16px,4.8vw,18px);font-weight:800}
+.btn svg{flex:none}
+.grid3 .btn{padding:8px 6px;font-size:clamp(13px,3.8vw,15px);gap:5px}
+.grid3 .btn svg{width:17px;height:17px}
+.chip,.chip2,.pill{max-width:100%}
+.pill{white-space:nowrap;line-height:1.3}
+.row.between>:first-child{min-width:0}
+.row>*{min-width:0}
+.sets i{min-width:0}
+.seg button{padding:0 4px;font-size:clamp(12px,3.6vw,14px)}
+nav#nav button{font-size:clamp(9.5px,2.7vw,11px)}
+.itile small{font-size:clamp(10px,2.9vw,11px)}
+.lime,.stat b.lime{font-variant-numeric:tabular-nums}
+[data-tick],.xpchip{font-variant-numeric:tabular-nums}
+#splash h1{font-size:clamp(32px,10vw,42px)}
+#splash p{padding:0 24px;text-align:center}
+@media (max-width:360px){#app{padding-left:12px;padding-right:12px}.card{padding:15px}.grid2{gap:8px}.badges{gap:6px}}
+@media (max-height:720px){.wdemo,.wreason{display:none}#wo h2{margin-bottom:2px!important}.stepper{margin-bottom:6px;padding:6px}.stepper button{height:48px}.stepper b{font-size:34px}.sets{margin:6px 0 8px}.ghostl{margin:-2px 0 8px;padding:6px 10px}.wfoot .btn.xl{min-height:56px}}
+</style>

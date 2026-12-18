@@ -1,9 +1,35 @@
 # BEAST MODE
 
-Entrenador personal adaptativo en forma de PWA: sesiones Full Body generadas según tiempo, energía, sueño y molestias; plan progresivo de 8 semanas; modo entrenamiento con temporizadores; seguimiento corporal; XP, niveles, retos semanales, metas e hitos.
+Entrenador personal adaptativo en forma de PWA: sesiones Full Body generadas según tiempo, energía, sueño y molestias; plan progresivo de 8 semanas; modo entrenamiento con temporizadores; índice de fuerza; seguimiento corporal; XP, niveles, retos semanales, metas e hitos. Temas Lima, AJAX y Rosa.
 
 - 100 % local (IndexedDB), sin registro ni servidor.
 - Instalable: abre la web en Safari → Compartir → Añadir a pantalla de inicio.
 - Exporta/importa tus datos desde Perfil.
 
 Web: https://alvaromorar.github.io/Gym-progress/
+
+## Estructura
+
+| Ruta | Contenido |
+|---|---|
+| `index.html` | App compilada (la que sirve GitHub Pages) |
+| `manifest.json`, `sw.js`, `icon-*.png` | PWA: manifest, service worker offline, iconos |
+| `src/01-head.html` | HTML base, estilos de base, pantalla de carga |
+| `src/fx.css`, `src/glass.css`, `src/type.css` | Animaciones, estilo glass, tipografía fluida |
+| `src/02-engine.js` | Motor: biblioteca de 47 ejercicios, generador de sesiones, progresión de cargas, índice de fuerza |
+| `src/025-game.js` | XP, niveles, retos, metas e hitos |
+| `src/03-app.js` | Interfaz, modo entrenamiento, almacenamiento |
+| `src/bear.svg` | Logo |
+| `tests/` | Pruebas del motor (Node) y end-to-end (Playwright) |
+
+## Desarrollo
+
+```sh
+sh build.sh                      # regenera index.html desde src/
+node tests/engine.test.js        # comprueba el motor
+node tests/game.test.js          # comprueba XP/hitos
+python3 -m http.server 8765 &    # sirve la app
+python3 tests/e2e.py             # pruebas end-to-end (Playwright + Chrome)
+```
+
+Tras cambiar la app, sube el número de versión de la caché en `sw.js` para que los móviles descarguen la nueva.
