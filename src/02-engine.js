@@ -128,6 +128,37 @@ const EX = [
   t:['Manos en la nuca o cruzadas al pecho.','Lleva la cadera atrás con la espalda recta y rodillas suaves.','Sube apretando glúteos.'],x:['Redondear la espalda.','Doblar mucho las rodillas.'],alt:['glute_bridge']},
  {id:'mountain',n:'Escaladores lentos',g:'Core',m:'Core, hombros, cardio',e:'peso',d:2,p:'pushup',k:'time',z:['muneca','hombro'],h:1,
   t:['Posición de flexión con brazos estirados.','Lleva una rodilla al pecho y alterna a ritmo controlado.','Cadera estable.'],x:['Cadera alta.','Ir tan rápido que se pierde la postura.'],alt:['plank']},
+ /* ---------- Cueva: mancuernas ajustables + barra (agarre supino) ---------- */
+ {id:'chinup',n:'Dominadas supinas',g:'Espalda',m:'Dorsal ancho, bíceps, braquial, core',e:'barra',d:2,p:'hang',k:'reps',rr:[[4,6],[5,8],[5,8],[6,10]],z:['hombro','codo'],h:1,
+  t:['Agarre a la anchura de los hombros con las palmas hacia ti.','Cuélgate con los brazos estirados y los hombros activos (lejos de las orejas).','Sube llevando el pecho a la barra hasta pasar la barbilla.','Baja en 2–3 s hasta estirar los brazos del todo.'],
+  x:['Balancearse o patalear para subir.','Medio recorrido: no estirar abajo.','Encoger los hombros al colgar.','Dejarse caer de golpe.'],alt:['chinup_neg','db_bent_row']},
+ {id:'chinup_neg',n:'Dominadas negativas',g:'Espalda',m:'Dorsal ancho, bíceps, core',e:'barra',d:1,p:'hang',k:'reps',rr:[[3,5],[3,5],[4,6],[4,6]],z:['hombro','codo'],h:1,
+  t:['Sube arriba con ayuda de una silla o un pequeño salto, barbilla sobre la barra.','Baja lo más lento que puedas (3–5 s) hasta estirar los brazos.','Vuelve a subir con ayuda y repite.'],
+  x:['Bajar en menos de 2 s.','Soltar la tensión a mitad de recorrido.'],alt:['chinup','db_bent_row']},
+ {id:'hang_knee_raise',n:'Elevación de rodillas colgado',g:'Core',m:'Recto abdominal, flexores de cadera, agarre',e:'barra',d:2,p:'kneeraise',k:'reps',rr:[[8,10],[8,12],[10,12],[10,15]],z:['hombro','lumbar'],h:1,
+  t:['Cuélgate de la barra con los hombros activos.','Sube las rodillas hacia el pecho enrollando la pelvis.','Baja despacio sin balancearte.'],
+  x:['Usar el balanceo para subir.','Subir solo hasta la cadera sin enrollar la pelvis.'],alt:['dead_bug','plank']},
+ {id:'db_floor_press',n:'Press de suelo con mancuernas',g:'Pecho',m:'Pectoral, tríceps, deltoides anterior',e:'mancuerna',d:1,p:'floorpress',k:'reps',z:['hombro','codo'],h:1,
+  t:['Túmbate boca arriba con las rodillas flexionadas y una mancuerna en cada mano.','Codos a unos 45° del tronco.','Baja hasta apoyar suavemente los tríceps en el suelo; pausa de 1 s.','Empuja hasta estirar los brazos sin chocar las mancuernas.'],
+  x:['Codos abiertos a 90°.','Rebotar los codos contra el suelo.','Arquear la zona lumbar.'],alt:['pushup','pushup_knee']},
+ {id:'db_bent_row',n:'Remo inclinado con mancuernas',g:'Espalda',m:'Dorsal, romboides, deltoides posterior, bíceps',e:'mancuerna',d:2,p:'bentrow',k:'reps',z:['lumbar','codo'],h:1,
+  t:['De pie, inclina el tronco unos 45° llevando la cadera atrás, rodillas suaves.','Espalda neutra y abdomen firme.','Lleva las mancuernas hacia la cadera juntando los omóplatos.','Baja controlando sin que se mueva el tronco.'],
+  x:['Redondear la espalda.','Erguirse en cada repetición.','Tirar con impulso.'],alt:['chinup','door_row']},
+ {id:'db_bridge',n:'Puente de glúteos con mancuerna',g:'Glúteos',m:'Glúteo mayor, isquiotibiales',e:'mancuerna',d:1,p:'bridge',k:'reps',z:[],h:1,
+  t:['Boca arriba, mancuerna sobre la cadera sujeta con ambas manos.','Pies apoyados cerca de los glúteos.','Eleva la cadera apretando glúteos y mantén 1–2 s.','Baja despacio.'],
+  x:['Arquear la zona lumbar en lugar de usar glúteo.','Empujar con las puntas de los pies.'],alt:['glute_bridge']},
+ {id:'db_reverse_lunge',n:'Zancada atrás con mancuernas',g:'Piernas',m:'Cuádriceps, glúteos, core',e:'mancuerna',d:2,p:'lunge',k:'reps',z:['rodilla','cadera'],h:1,
+  t:['Una mancuerna en cada mano, brazos estirados.','Da un paso atrás y baja la rodilla trasera cerca del suelo.','Empuja con el pie de delante para volver.','Alterna piernas; cuenta las repeticiones por pierna.'],
+  x:['Rodilla delantera hacia dentro.','Paso corto que carga la rodilla.'],alt:['split_squat','reverse_lunge']},
+ {id:'db_thruster',n:'Thruster con mancuernas',g:'Piernas',m:'Cuádriceps, glúteos, hombros, tríceps',e:'mancuerna',d:2,p:'thruster',k:'reps',z:['rodilla','hombro','lumbar'],h:1,
+  t:['Mancuernas a la altura de los hombros, codos delante.','Baja en sentadilla con el pecho alto.','Al subir, aprovecha el impulso para empujar las mancuernas sobre la cabeza.','Vuelve a los hombros y encadena.'],
+  x:['Empujar antes de acabar de subir.','Arquear la espalda arriba.','Peso demasiado alto.'],alt:['goblet_squat','db_shoulder_press']},
+ {id:'db_swing',n:'Swing con mancuerna',g:'Glúteos',m:'Glúteos, isquiotibiales, core',e:'mancuerna',d:2,p:'swing',k:'reps',z:['lumbar'],h:1,
+  t:['Sujeta una mancuerna por un extremo con las dos manos.','Bisagra de cadera: lleva la mancuerna entre las piernas.','Extiende la cadera con fuerza; la mancuerna sube hasta el pecho.','Los brazos solo guían: la fuerza sale de la cadera.'],
+  x:['Convertirlo en sentadilla.','Subir con los brazos.','Redondear la espalda abajo.'],alt:['rdl_db','db_bridge']},
+ {id:'finisher',n:'Finisher con mancuernas',g:'Cardio',m:'Sistema cardiovascular, cuerpo completo',e:'cardio',d:2,p:'swing',k:'cardio',z:[],h:1,
+  t:['Circuito corto al final de la sesión.','Ritmo alto pero con técnica limpia.','Si pierdes la técnica, baja el peso o descansa unos segundos.'],
+  x:['Sacrificar la técnica por velocidad.','Usar el mismo peso que en la fuerza.'],alt:['high_knees']},
  {id:'high_knees',n:'Marcha con rodillas altas',g:'Cardio',m:'Sistema cardiovascular, piernas',e:'cardio',d:1,p:'walk',k:'cardio',z:[],h:1,
   t:['Marcha en el sitio subiendo las rodillas a la altura de la cadera.','Brazos acompañando.','Sin saltos: bajo impacto.'],x:['Saltar (más impacto en rodillas).','Encorvarse.'],alt:['walk_out']},
  {id:'walk_out',n:'Caminar a paso rápido',g:'Cardio',m:'Sistema cardiovascular',e:'cardio',d:1,p:'walk',k:'cardio',z:[],h:1,
@@ -143,8 +174,8 @@ const EX = [
 ];
 const EXM = Object.fromEntries(EX.map(e => [e.id, e]));
 const CARDIO = ['treadmill','bike','elliptical','rower'];
-const CARDIO_HOME = ['high_knees','walk_out'];
-const EQ_LABEL = {maquina:'Máquina',polea:'Polea',mancuerna:'Mancuerna',peso:'Peso corporal',cardio:'Cardio'};
+const CARDIO_HOME = ['finisher','high_knees','walk_out'];
+const EQ_LABEL = {maquina:'Máquina',polea:'Polea',mancuerna:'Mancuerna',barra:'Barra de dominadas',peso:'Peso corporal',cardio:'Cardio'};
 const DIFF = {1:'Básico',2:'Intermedio',3:'Avanzado'};
 const ZONES = {hombro:'Hombro',codo:'Codo',muneca:'Muñeca',lumbar:'Zona lumbar',cadera:'Cadera',rodilla:'Rodilla',cuello:'Cuello'};
 
@@ -178,6 +209,12 @@ const POSES = {
  birddog: [{h:[146,66],s:[132,74],e:[132,94],w:[132,114],hp:[84,76],k:[84,114],f:[56,118]},{h:[146,66],s:[132,74],e:[154,66],w:[176,60],hp:[84,76],k:[60,76],f:[32,74]}],
  walk:    [{...BASE,e:[110,58],w:[116,78],k:[112,112],f:[106,142]},{...BASE,e:[92,58],w:[86,78],k:[90,112],f:[84,142]}],
  bike:    [{...SEAT,h:[98,40],s:[92,56],e:[110,70],w:[126,78],k:[118,92],f:[118,128]},{...SEAT,h:[98,40],s:[92,56],e:[110,70],w:[126,78],k:[110,108],f:[136,124]}],
+ hang:    [{h:[110,40],s:[98,50],e:[96,30],w:[100,10],hp:[94,92],k:[100,118],f:[82,130]},{h:[110,12],s:[100,30],e:[116,26],w:[100,10],hp:[96,72],k:[102,98],f:[84,110]}],
+ kneeraise:[{h:[110,40],s:[100,50],e:[100,30],w:[100,10],hp:[100,92],k:[100,118],f:[96,140]},{h:[110,40],s:[100,50],e:[100,30],w:[100,10],hp:[102,90],k:[128,78],f:[124,104]}],
+ floorpress:[{h:[32,126],s:[48,126],e:[58,134],w:[54,110],hp:[94,126],k:[122,104],f:[140,132]},{h:[32,126],s:[48,126],e:[50,106],w:[48,86],hp:[94,126],k:[122,104],f:[140,132]}],
+ bentrow: [{h:[146,60],s:[132,64],e:[132,86],w:[132,108],hp:[94,82],k:[100,112],f:[100,142]},{h:[146,60],s:[132,64],e:[114,74],w:[124,92],hp:[94,82],k:[100,112],f:[100,142]}],
+ thruster:[{h:[118,48],s:[112,62],e:[124,74],w:[118,58],hp:[80,102],k:[112,108],f:[100,142]},{h:[100,20],s:[100,36],e:[110,20],w:[106,2],hp:[100,82],k:[102,112],f:[100,142]}],
+ swing:   [{h:[146,60],s:[132,64],e:[124,84],w:[112,104],hp:[94,82],k:[104,112],f:[100,142]},{...BASE,e:[118,46],w:[138,40]}],
  rowerg:  [{h:[92,56],s:[90,72],e:[106,84],w:[122,84],hp:[82,112],k:[106,88],f:[132,110]},{h:[60,62],s:[66,76],e:[66,96],w:[90,96],hp:[82,112],k:[126,106],f:[154,112]}]
 };
 const PROPS = {
@@ -193,6 +230,8 @@ const PROPS = {
  ohext:'<rect x="60" y="102" width="44" height="8" rx="3"/>',
  bike:'<circle cx="122" cy="116" r="16" fill="none" stroke-width="2"/><rect x="70" y="102" width="26" height="6" rx="3"/>',
  rowerg:'<rect x="40" y="118" width="130" height="6" rx="3"/>',
+ hang:'<line x1="64" y1="8" x2="136" y2="8" stroke-width="4"/>',
+ kneeraise:'<line x1="64" y1="8" x2="136" y2="8" stroke-width="4"/>',
  bridge:'',crunch:'',deadbug:''
 };
 function demoSVG(p, size) {
@@ -201,7 +240,7 @@ function demoSVG(p, size) {
   const anim = (attr, a, b) => a === b ? '' : `<animate attributeName="${attr}" values="${a};${b};${a}" dur="2.6s" repeatCount="indefinite" calcMode="spline" keyTimes="0;.5;1" keySplines=".45 0 .55 1;.45 0 .55 1"/>`;
   const lines = seg.map(([u, v]) => `<line x1="${A[u][0]}" y1="${A[u][1]}" x2="${A[v][0]}" y2="${A[v][1]}">${anim('x1',A[u][0],B[u][0])}${anim('y1',A[u][1],B[u][1])}${anim('x2',A[v][0],B[v][0])}${anim('y2',A[v][1],B[v][1])}</line>`).join('');
   const head = `<circle r="9" cx="${A.h[0]}" cy="${A.h[1]}" style="fill:var(--lime,#c8f73a)" stroke="none">${anim('cx',A.h[0],B.h[0])}${anim('cy',A.h[1],B.h[1])}</circle>`;
-  const ground = ['plank','pushup','bridge','crunch','deadbug','birddog','lyingcurl'].includes(p) ? 'y1="136" y2="136"' : 'y1="146" y2="146"';
+  const ground = ['plank','pushup','bridge','crunch','deadbug','birddog','lyingcurl','floorpress'].includes(p) ? 'y1="136" y2="136"' : 'y1="146" y2="146"';
   return `<svg viewBox="0 0 190 150" ${size ? `width="${size}" height="${Math.round(size*150/190)}"` : ''} role="img" aria-label="Demostración animada"><line x1="6" x2="184" ${ground} style="stroke:var(--line,#2c2c31)" stroke-width="2"/><g style="fill:var(--s3,#3a3a40);stroke:var(--s3,#3a3a40)">${PROPS[p] || ''}</g><g style="stroke:var(--ink,#f3f3f1)" stroke-width="7" stroke-linecap="round" fill="none">${lines}</g>${head}</svg>`;
 }
 
@@ -236,16 +275,17 @@ const pweek = (prof, sessions, now) => programWeek(prof && prof.programReset ? s
 const phaseFor = week => PHASES[Math.min(3, Math.floor((Math.max(1, week) - 1) / 2))];
 
 /* ---------- Fatigue / readiness ---------- */
-function fatigue(sessions, now) {
+function fatigue(sessions, now, target = 3) {
+  const tw = Math.max(3, target || 3); // weekly sessions planned: 5×30′ is normal load, not overload
   const recent = sessions.filter(s => now - s.date < 7*DAY && s.date <= now);
   const last = sessions.length ? sessions.reduce((a,b) => a.date > b.date ? a : b) : null;
   const hoursSince = last ? (now - (last.end || last.date)) / 36e5 : Infinity;
   const rpes = recent.map(s => s.rpe).filter(Boolean);
   const avgRpe = rpes.length ? rpes.reduce((a,b)=>a+b,0) / rpes.length : 0;
   let score = 0;
-  if (recent.length >= 4) score += 2; else if (recent.length === 3) score += 1;
+  if (recent.length >= tw + 1) score += 2; else if (recent.length === tw) score += 1;
   if (avgRpe >= 8.5) score += 2; else if (avgRpe >= 7.5) score += 1;
-  if (hoursSince < 20) score += 2; else if (hoursSince < 40 && last && last.rpe >= 8) score += 1;
+  if (hoursSince < (tw >= 5 ? 12 : 20)) score += 2; else if (hoursSince < 40 && last && last.rpe >= 8) score += 1;
   const level = score >= 3 ? 'alta' : score >= 1 ? 'media' : 'baja';
   return {level, score, recent: recent.length, avgRpe: +avgRpe.toFixed(1), hoursSince, last};
 }
@@ -296,7 +336,7 @@ function recommend(id, sessions, phase, ctx) {
     if (ctx.ready === 'baja') sec = Math.max(15, sec - 5);
     return {w: null, sec, action: last ? 'mantener' : 'nuevo', reason: last ? `Última vez: ${Math.max(...last.sets.map(x=>x.r||0))} s` : 'Primera vez: busca una postura perfecta.'};
   }
-  if (ex.e === 'peso') {
+  if (ex.e === 'peso' || ex.e === 'barra') {
     if (!logs.length) return {w: null, action: 'nuevo', reason: 'Primera vez: técnica limpia y deja 3–4 repeticiones en reserva.'};
     const l = logs[0], best = Math.max(0, ...l.sets.filter(x => x.done).map(x => x.r || 0));
     if (l.pain) return {w: null, action: 'bajar', reason: 'Hubo dolor la última vez: haz menos repeticiones y para si reaparece.'};
@@ -357,12 +397,118 @@ function substitute(id, prof, zones, taken = [], avoid = []) {
 }
 function exSeconds(sets, rest, kind, sec) { const work = kind === 'time' ? (sec || 30) : 45; return sets * work + (sets - 1) * rest + 75; }
 
+/* ---------- Cueva (home: adjustable dumbbells + chin-up bar) ----------
+   5 short sessions/week rotating Torso → Pierna → Metabólico. Supersets (A1/A2) for density,
+   finisher at the end for fat loss. Same phases, load logic and pain handling as the gym. */
+const CUEVA_EQ = {maquina:false, polea:false, mancuerna:true, barra:true, peso:true, cardio:true};
+const CUEVA_DAYS = {
+  torso:      {name:'Torso', pairs:[['chinup','db_floor_press'], ['db_bent_row','db_shoulder_press'], ['db_curl','overhead_triceps']], acc:['lateral_raise','hang_knee_raise','plank']},
+  pierna:     {name:'Pierna y core', pairs:[['goblet_squat','hang_knee_raise'], ['rdl_db','db_reverse_lunge'], ['db_bridge','side_plank']], acc:['calf_bw','dead_bug','farmer_walk']},
+  metabolico: {name:'Metabólico', pairs:[['db_thruster','chinup'], ['db_swing','pushup'], ['db_reverse_lunge','db_bent_row']], acc:['mountain','plank'], meta:true}
+};
+const CUEVA_ORDER = ['torso','pierna','metabolico'];
+function cuevaNext(sessions) {
+  const last = [...sessions].filter(s => CUEVA_DAYS[s.day]).sort((a, b) => b.date - a.date)[0];
+  return last ? CUEVA_ORDER[(CUEVA_ORDER.indexOf(last.day) + 1) % CUEVA_ORDER.length] : CUEVA_ORDER[0];
+}
+function cuevaSplit(min) {
+  const warm = Math.max(3, Math.round(min * 0.13)), fin = Math.max(4, Math.round(min * 0.2)), cool = Math.max(2, Math.round(min * 0.07));
+  return {warm, strength: min - warm - fin - cool, cardio: fin, cool};
+}
+const finRpe = n => n <= 1 ? '6–7' : n === 2 ? '7' : '7–8';
+
+function buildCueva(prof, sessions, check, now) {
+  const minutes = check.minutes || prof.duration || 30;
+  prof = {...prof, equipment: CUEVA_EQ};
+  const dayId = CUEVA_DAYS[check.day] ? check.day : cuevaNext(sessions), day = CUEVA_DAYS[dayId];
+  const week = pweek(prof, sessions, now), phase = phaseFor(week);
+  const fat = fatigue(sessions, now, prof.weeklyTarget);
+  const rd = readiness(check, fat);
+  const zones = [...new Set([...(prof.limits || []), ...(check.pain ? check.zones || [] : [])])];
+  const severe = check.pain && check.painLevel >= 7;
+  const t = cuevaSplit(minutes);
+  const msgs = [];
+  const regular = sessions.filter(s => now - s.date < 14*DAY).length >= 2;
+  const lastAny = fat.last ? (now - fat.last.date) / DAY : null;
+  if (lastAny !== null && lastAny > 14) msgs.push(`Han pasado ${Math.round(lastAny)} días desde tu último entrenamiento: sesión de reentrada con cargas reducidas.`);
+  if (severe) msgs.push('Dolor intenso: hoy no hay fuerza. Solo movilidad y cardio suave. Si el dolor persiste, consulta con un profesional sanitario.');
+  else if (check.pain) msgs.push(`Se evitan los ejercicios que cargan: ${zones.map(z => ZONES[z]).join(', ')}. Si algo duele, detén el ejercicio.`);
+  if (rd.level === 'baja') msgs.push('Preparación baja: menos series, pesos -10 % y sin finisher intenso.');
+  if (fat.level === 'alta') msgs.push('Fatiga acumulada alta: no se subirán cargas hoy.');
+  const close = fat.hoursSince < 12;
+  if (close) msgs.push('Entrenaste hace menos de 12 h: sesión más ligera.');
+
+  let sets = phase.sets, rest = phase.rest, lo = phase.lo, hi = phase.hi;
+  if (day.meta) { rest = Math.max(30, rest - 30); lo = Math.max(10, lo); hi = Math.max(15, hi); }
+  if (phase.n === 2 && rd.level === 'alta' && minutes >= 30) sets = 3;
+  if (rd.level === 'baja' || close) { sets = Math.max(1, sets - 1); rest += 15; }
+  const TRANS = 15;
+
+  const lastDone = id => { const l = exLogs(sessions, id)[0]; return l ? (now - l.date) / DAY : 999; };
+  const avoid = EX.filter(e => { const l = exLogs(sessions, e.id)[0]; return l && l.pain && now - l.date < 14*DAY; }).map(e => e.id);
+  if (avoid.length && !severe) msgs.push(`Se sustituye${avoid.length > 1 ? 'n' : ''} por dolor reciente: ${avoid.map(a => EXM[a].n).join(', ')}.`);
+  const work = (id, sec) => EXM[id].k === 'time' ? (sec || phase.plank) : 40;
+  const groups = [];
+  let strengthSec = severe ? 0 : t.strength * 60, used = 0;
+  if (!severe) {
+    const taken = [];
+    for (const pair of day.pairs) {
+      const g = [];
+      for (const id0 of pair) {
+        const id = id0 === 'pushup' && lastDone('pushup') === 999 && phase.n <= 1 ? 'pushup_knee' : id0;
+        const sid = substitute(id, prof, zones, taken, avoid);
+        if (sid) { g.push({id: sid, from: sid !== id0 ? id0 : null}); taken.push(sid); }
+      }
+      if (g.length) groups.push(g);
+    }
+    const cost = (g, n) => n * (g.reduce((a, x) => a + work(x.id), 0) + TRANS * (g.length - 1)) + (n - 1) * rest + 90;
+    const fit = n => { let u = 0; const keep = []; for (const g of groups) { const c = cost(g, n); if (u + c <= strengthSec + 60) { keep.push(g); u += c; } } return {keep, u}; };
+    let r = fit(sets);
+    if (r.keep.length < Math.min(2, groups.length) && sets > 1) { sets -= 1; r = fit(sets); }
+    else if (r.keep.length === groups.length && sets < 4 && rd.level !== 'baja' && !close) { const r2 = fit(sets + 1); if (r2.keep.length === groups.length) { sets += 1; r = r2; } }
+    groups.splice(0, groups.length, ...r.keep); used = r.u;
+    const spare = strengthSec - used;
+    if (spare > 200 && rd.level !== 'baja') {
+      const n = sessions.length;
+      for (let i = 0; i < day.acc.length; i++) {
+        const id = day.acc[(n + i) % day.acc.length];
+        if (groups.some(g => g.some(x => x.id === id)) || !usable(id, prof, zones, avoid)) continue;
+        const c = 2 * work(id) + rest + 75;
+        if (c <= spare) { groups.push([{id, from: null, acc: true}]); used += c; break; }
+      }
+    }
+  }
+  let finMin = severe ? minutes - t.warm - t.cool : t.cardio;
+  const leftover = Math.max(0, strengthSec - used);
+  if (!severe && leftover >= 150) finMin = Math.min(Math.max(finMin, 10), finMin + Math.floor(leftover / 60));
+
+  const ctx = {now, fatigue: fat.level, regular, ready: rd.level === 'baja' || close ? 'baja' : rd.level};
+  const exercises = [];
+  groups.forEach((g, gi) => g.forEach((x, xi) => {
+    const ex = EXM[x.id], rec = recommend(x.id, sessions, phase, ctx), tm = ex.k === 'time';
+    const ss = x.acc ? 2 : sets, last = xi === g.length - 1;
+    const rr = ex.rr && ex.rr[phase.n - 1];
+    exercises.push({id: x.id, from: x.from, acc: !!x.acc, sets: ss, lo: tm ? rec.sec : rr ? rr[0] : lo, hi: tm ? rec.sec : rr ? rr[1] : hi, kind: ex.k,
+      rest: g.length > 1 && !last ? TRANS : rest, w: rec.w, action: rec.action, reason: rec.reason,
+      sg: g.length > 1 ? gi : null, tag: g.length > 1 ? String.fromCharCode(65 + gi) + (xi + 1) : null});
+  }));
+
+  const soft = rd.level === 'baja' || severe || fat.level === 'alta' || zones.includes('lumbar');
+  const machine = soft ? (zones.includes('rodilla') ? 'walk_out' : 'high_knees') : 'finisher';
+  const mode = soft ? 'continuo suave' : day.meta ? 'AMRAP' : 'EMOM';
+  const rpe = soft ? '3–4' : finRpe(phase.n);
+  const cardio = {machine, min: finMin, mode, rpe, day: dayId, options: CARDIO_HOME, guide: cardioGuide(machine, mode, rpe, finMin, dayId)};
+  return {created: now, place: 'casa', day: dayId, dayName: day.name, minutes, week, phase: phase.n, phaseName: phase.name, readiness: rd, fatigue: fat.level, zones, severe,
+    split: {...t, cardio: finMin}, rir: phase.rir, msgs, warm: warmup(t.warm, zones, true, dayId), exercises, cardio, cool: cooldown(t.cool, true)};
+}
+
 function build(prof, sessions, check, now) {
+  if (check.place === 'casa') return buildCueva(prof, sessions, check, now);
   const minutes = check.minutes || prof.duration || 45;
-  const home = check.place === 'casa';
+  const home = false;
   if (home) prof = {...prof, equipment: {maquina:false, polea:false, mancuerna:false, peso:true, cardio:true}};
   const week = pweek(prof, sessions, now), phase = phaseFor(week);
-  const fat = fatigue(sessions, now);
+  const fat = fatigue(sessions, now, prof.weeklyTarget);
   const rd = readiness(check, fat);
   const zones = [...new Set([...(prof.limits || []), ...(check.pain ? check.zones || [] : [])])];
   const severe = check.pain && check.painLevel >= 7;
@@ -444,7 +590,15 @@ function build(prof, sessions, check, now) {
   return {created: now, place: home ? 'casa' : 'gym', minutes, week, phase: phase.n, phaseName: phase.name, readiness: rd, fatigue: fat.level, zones, severe, split: {...t, cardio: cardioMin}, rir: phase.rir, msgs, warm, exercises, cardio, cool};
 }
 
-function cardioGuide(m, mode, rpe, min) {
+function cardioGuide(m, mode, rpe, min, day) {
+  if (m === 'finisher') {
+    const f = {
+      torso: `EMOM ${min} min: minutos impares, 12 swings con mancuerna; pares, 10 escaladores por pierna. Lo que sobre del minuto es descanso.`,
+      pierna: `EMOM ${min} min: minutos impares, 8 thrusters ligeros; pares, 30 s de rodillas altas rápidas.`,
+      metabolico: `AMRAP ${min} min: 8 swings + 6 flexiones + 10 sentadillas goblet, sin parar. Apunta las rondas y bátelas la próxima vez.`
+    }[day] || `EMOM ${min} min: minutos impares, 12 swings; pares, 10 escaladores por pierna.`;
+    return `${f} Esfuerzo ${rpe}/10. Usa un peso más ligero que en la fuerza.`;
+  }
   const tips = {
     treadmill: 'Camina a 5–6 km/h con inclinación 2–6 %. Sube primero la inclinación, no la velocidad.',
     bike: 'Cadencia 75–90 rpm, resistencia media-baja.',
@@ -460,24 +614,31 @@ function cardioGuide(m, mode, rpe, min) {
   }
   return `${plan} ${tips[m]}`;
 }
-function warmup(min, zones, home) {
+function warmup(min, zones, home, day) {
   const sec = min * 60, cardio = Math.max(90, sec - 150);
-  const mob = [
+  const mob = day ? [
+    {t:'Círculos de hombros y brazos', s:25, skip: zones.includes('hombro')},
+    {t:'Colgado activo de la barra (2 × 10 s)', s:30, skip: day === 'pierna' || zones.includes('hombro')},
+    {t:'Gato-camello (8)', s:25},
+    {t:'Bisagra de cadera sin peso (10)', s:25, skip: zones.includes('lumbar')},
+    {t:day === 'torso' ? 'Flexiones lentas (5)' : 'Sentadilla goblet ligera (8)', s:30, skip: zones.includes(day === 'torso' ? 'hombro' : 'rodilla')},
+    {t:'Rotaciones de tronco', s:20}
+  ].filter(x => !x.skip) : [
     {t:'Círculos de hombros y brazos', s:30, skip: zones.includes('hombro')},
     {t:'Rotaciones de tronco', s:30},
     {t:'Bisagra de cadera sin peso (10)', s:30, skip: zones.includes('lumbar')},
     {t:'Sentadilla al aire lenta (10)', s:30, skip: zones.includes('rodilla')},
     {t:'Gato-camello (8)', s:30}
   ].filter(x => !x.skip);
-  const items = [{t: home ? 'Marcha suave en el sitio' : 'Cardio suave (bici o cinta)', s:cardio}];
+  const items = [{t: home ? 'Marcha y rodillas altas suaves' : 'Cardio suave (bici o cinta)', s:cardio}];
   let left = sec - cardio;
   for (const m of mob) { if (left < 20) break; items.push({t:m.t, s:Math.min(m.s, left)}); left -= m.s; }
   return items;
 }
-function cooldown(min) {
-  const sec = min * 60, walk = Math.max(60, Math.round(sec * 0.4));
+function cooldown(min, home) {
+  const sec = min * 60, walk = Math.max(home ? 40 : 60, Math.round(sec * 0.4));
   const st = ['Estiramiento de cuádriceps', 'Estiramiento de isquiotibiales', 'Estiramiento de pecho en pared', 'Estiramiento de dorsal', 'Respiración profunda'];
-  const items = [{t:'Caminar suave y bajar pulsaciones', s:walk}];
+  const items = [{t: home ? 'Caminar por casa y bajar pulsaciones' : 'Caminar suave y bajar pulsaciones', s:walk}];
   let left = sec - walk;
   for (const t of st) { if (left < 20) break; const s = Math.min(40, left); items.push({t, s}); left -= s; }
   return items;
@@ -485,12 +646,23 @@ function cooldown(min) {
 
 /* ---------- Next recommendation ---------- */
 function nextUp(prof, sessions, now) {
-  const fat = fatigue(sessions, now), week = pweek(prof, sessions, now), phase = phaseFor(week);
+  const fat = fatigue(sessions, now, prof.weeklyTarget), week = pweek(prof, sessions, now), phase = phaseFor(week);
+  const cueva = (prof.main || 'casa') === 'casa';
   const today = (new Date(now).getDay() + 6) % 7;
   const pref = (prof.days || []).includes(today);
   const thisWeek = sessions.filter(s => s.date >= weekStart(now)).length;
   const target = prof.weeklyTarget || Math.max(2, (prof.days || []).length || 3);
   const dur = prof.duration || 45;
+  if (cueva) {
+    const d = cuevaNext(sessions), D = CUEVA_DAYS[d];
+    if (fat.hoursSince < 12) return {kind:'descanso', title:'Recupera hoy', text:'Entrenaste hace menos de 12 horas. Descansa o camina 20–30 min suave.', minutes:dur, phase, week, day:d};
+    if (fat.level === 'alta') return {kind:'suave', title:'Cueva suave', text:'Llevas bastante carga esta semana. Mejor una sesión corta o caminar.', minutes:Math.min(20, dur), phase, week, day:d};
+    const gap = fat.last ? Math.floor((now - fat.last.date) / DAY) : null;
+    let text = `Cueva · ${D.name} · ${phase.name} (semana ${Math.min(week, 8)}${week > 8 ? '+' : ''}). Superseries de ${phase.sets} series y finisher.`;
+    if (gap !== null && gap > 14) text = `Vuelta tras ${gap} días: sesión de reentrada con cargas reducidas. ` + text;
+    if (thisWeek >= target) text += ' Ya cumpliste tu objetivo semanal: todo lo que sume es extra.';
+    return {kind:'fullbody', title:`Cueva · ${D.name}`, text, minutes:dur, phase, week, day:d};
+  }
   if (fat.hoursSince < 20) return {kind:'descanso', title:'Recupera hoy', text:'Entrenaste hace menos de 20 horas. Descansa o camina 20–30 min suave. Si vas al gimnasio, la app preparará una sesión ligera.', minutes:dur, phase, week};
   if (fat.level === 'alta') return {kind:'suave', title:'Sesión suave recomendada', text:'Llevas bastante carga esta semana. Mejor una sesión corta o cardio suave.', minutes:Math.min(30, dur), phase, week};
   const gap = fat.last ? Math.floor((now - fat.last.date) / DAY) : null;
@@ -504,7 +676,8 @@ function nextUp(prof, sessions, now) {
 /* ---------- Strength index ----------
    For each main lift: best estimated 1RM so far vs the first one recorded.
    Index = 100 × average of (best / first) across lifts with data → 100 at start, 118 = +18 %. */
-const LIFTS = ['chest_press','lat_pulldown','leg_press','seated_row','shoulder_press','leg_curl'];
+const LIFTS = ['chest_press','lat_pulldown','leg_press','seated_row','shoulder_press','leg_curl',
+  'goblet_squat','db_floor_press','db_bent_row','rdl_db','db_shoulder_press'];
 function strength(sessions) {
   const first = {}, best = {}, pts = [];
   for (const s of [...sessions].sort((a,b) => a.date - b.date)) {
@@ -553,7 +726,7 @@ function newRecords(before, session) {
 }
 function volume(s) { return (s.exercises || []).reduce((t, e) => t + e.sets.reduce((u, x) => u + (x.done && x.w ? x.w * (x.r || 0) : 0), 0), 0); }
 
-return {EX, EXM, CARDIO, CARDIO_HOME, HARDER, EQ_LABEL, DIFF, ZONES, PHASES, demoSVG, dayKey, weekStart, monthKey, DAY,
+return {EX, EXM, CARDIO, CARDIO_HOME, CUEVA_DAYS, CUEVA_ORDER, cuevaNext, cardioGuide, HARDER, EQ_LABEL, DIFF, ZONES, PHASES, demoSVG, dayKey, weekStart, monthKey, DAY,
   programWeek, pweek, phaseFor, fatigue, readiness, split, recommend, build, nextUp, records, newRecords, volume, strength, LIFTS, lastWeight, exLogs, substitute, usable, stepFor};
 })();
 if (typeof module !== 'undefined') module.exports = GP;

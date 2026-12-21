@@ -197,7 +197,7 @@ function compute(S, now) {
       const sets = (s.exercises || []).reduce((a, x) => a + x.sets.filter(y => y.done).length, 0);
       const cm = s.cardio?.min || 0;
       let xp = 50 + sets * 5 + cm + nPr * 25 + (s.warm && s.cool ? 20 : 0);
-      add(s.end || s.date, xp, `Sesión ${s.type === 'cardio' ? 'de cardio' : 'Full Body'}`, 'sesion', s.id);
+      add(s.end || s.date, xp, `Sesión ${s.type === 'cardio' ? 'de cardio' : s.type === 'casa' ? 'en la Cueva' : 'de gimnasio'}`, 'sesion', s.id);
       const wc = (weekCount.get(w) || 0) + 1; weekCount.set(w, wc);
       if (wc === tgt) { add(s.date, 100, 'Objetivo semanal cumplido', 'semana'); c.perfect++; }
       weekPrs.set(w, (weekPrs.get(w) || 0) + nPr);

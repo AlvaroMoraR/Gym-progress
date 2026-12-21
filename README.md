@@ -1,6 +1,6 @@
 # BEAST MODE
 
-Entrenador personal adaptativo en forma de PWA: sesiones Full Body generadas según tiempo, energía, sueño y molestias; plan progresivo de 8 semanas; modo entrenamiento con temporizadores; índice de fuerza; seguimiento corporal; XP, niveles, retos semanales, metas e hitos. Temas Verde, Rojo y Rosa.
+Entrenador personal adaptativo en forma de PWA. Entreno principal: **la Cueva** (casa, mancuernas ajustables + barra de dominadas con agarre supino), 5 sesiones de ~30 min que rotan Torso → Pierna y core → Metabólico, en superseries A1/A2 con finisher EMOM/AMRAP. También genera sesiones de gimnasio. Todo se ajusta según tiempo, energía, sueño y molestias; plan progresivo de 8 semanas; modo entrenamiento con temporizadores; índice de fuerza; seguimiento corporal; XP, niveles, retos semanales, metas e hitos. Temas Verde, Rojo y Rosa.
 
 - 100 % local (IndexedDB), sin registro ni servidor.
 - Instalable: abre la web en Safari → Compartir → Añadir a pantalla de inicio.
@@ -16,7 +16,7 @@ Web: https://alvaromorar.github.io/Gym-progress/
 | `manifest.json`, `sw.js`, `icon-*.png` | PWA: manifest, service worker offline, iconos |
 | `src/01-head.html` | HTML base, estilos de base, pantalla de carga |
 | `src/fx.css`, `src/glass.css`, `src/type.css` | Animaciones, estilo glass, tipografía fluida |
-| `src/02-engine.js` | Motor: biblioteca de 61 ejercicios (incluye calistenia en casa), generador de sesiones, progresión de cargas, índice de fuerza |
+| `src/02-engine.js` | Motor: biblioteca de 71 ejercicios (gimnasio, Cueva y calistenia), generador de sesiones de gimnasio y de la Cueva (superseries y finisher), progresión de cargas, índice de fuerza |
 | `src/025-game.js` | XP, niveles, retos, metas e hitos |
 | `src/03-app.js` | Interfaz, modo entrenamiento, almacenamiento |
 | `src/026-icons.js` | Iconos Tabler (MIT, https://tabler.io/icons) |
