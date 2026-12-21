@@ -656,12 +656,12 @@ function nextUp(prof, sessions, now) {
   if (cueva) {
     const d = cuevaNext(sessions), D = CUEVA_DAYS[d];
     if (fat.hoursSince < 12) return {kind:'descanso', title:'Recupera hoy', text:'Entrenaste hace menos de 12 horas. Descansa o camina 20–30 min suave.', minutes:dur, phase, week, day:d};
-    if (fat.level === 'alta') return {kind:'suave', title:'Cueva suave', text:'Llevas bastante carga esta semana. Mejor una sesión corta o caminar.', minutes:Math.min(20, dur), phase, week, day:d};
+    if (fat.level === 'alta') return {kind:'suave', title:'Sesión suave en casa', text:'Llevas bastante carga esta semana. Mejor una sesión corta o caminar.', minutes:Math.min(20, dur), phase, week, day:d};
     const gap = fat.last ? Math.floor((now - fat.last.date) / DAY) : null;
-    let text = `Cueva · ${D.name} · ${phase.name} (semana ${Math.min(week, 8)}${week > 8 ? '+' : ''}). Superseries de ${phase.sets} series y finisher.`;
+    let text = `En casa · ${D.name} · ${phase.name} (semana ${Math.min(week, 8)}${week > 8 ? '+' : ''}). Superseries de ${phase.sets} series y finisher.`;
     if (gap !== null && gap > 14) text = `Vuelta tras ${gap} días: sesión de reentrada con cargas reducidas. ` + text;
     if (thisWeek >= target) text += ' Ya cumpliste tu objetivo semanal: todo lo que sume es extra.';
-    return {kind:'fullbody', title:`Cueva · ${D.name}`, text, minutes:dur, phase, week, day:d};
+    return {kind:'fullbody', title:`En casa · ${D.name}`, text, minutes:dur, phase, week, day:d};
   }
   if (fat.hoursSince < 20) return {kind:'descanso', title:'Recupera hoy', text:'Entrenaste hace menos de 20 horas. Descansa o camina 20–30 min suave. Si vas al gimnasio, la app preparará una sesión ligera.', minutes:dur, phase, week};
   if (fat.level === 'alta') return {kind:'suave', title:'Sesión suave recomendada', text:'Llevas bastante carga esta semana. Mejor una sesión corta o cardio suave.', minutes:Math.min(30, dur), phase, week};

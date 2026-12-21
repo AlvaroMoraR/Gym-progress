@@ -309,10 +309,10 @@ function vTrain() {
   }).join('');
   return `
   <div class="top"><div><h1>Entrenar</h1></div></div>
-  <button class="btn pri xl block" data-act="start" style="margin-bottom:10px">${I.play}Entrar en la Cueva · ${esc(G.CUEVA_DAYS[nextDay].name)}</button>
+  <button class="btn pri xl block" data-act="start" style="margin-bottom:10px">${I.play}Entrenar en casa · ${esc(G.CUEVA_DAYS[nextDay].name)}</button>
   <div class="grid2" style="margin-bottom:16px"><button class="btn" data-act="startGym">${ti('barbell', 20)}Gimnasio</button><button class="btn" data-act="startCardio">${ti('heartbeat', 20)}Solo cardio</button></div>
   <section class="card">
-    <h3>La Cueva <span>rotación · ${S.profile.weeklyTarget || 5}×/semana</span></h3>
+    <h3>En casa <span>rotación · ${S.profile.weeklyTarget || 5}×/semana</span></h3>
     <div class="list">${G.CUEVA_ORDER.map(d => { const D = G.CUEVA_DAYS[d]; return `<div><div class="row between"><b style="font-size:15px">${esc(D.name)}</b>${d === nextDay ? '<span class="pill l">Te toca</span>' : ''}</div><div class="note">${D.pairs.map((pr, i) => pr.map((id, j) => `${String.fromCharCode(65 + i)}${j + 1} ${esc(G.EXM[id].n)}`).join(' + ')).join(' · ')} · finisher ${D.meta ? 'AMRAP' : 'EMOM'}</div></div>`; }).join('')}</div>
     <p class="note" style="margin:10px 0 0">Mancuernas ajustables y barra con agarre supino. Superseries: haces A1 y A2 seguidos y descansas al acabar la pareja.</p>
   </section>
@@ -351,7 +351,7 @@ function openCheckin(type = 'full', place) {
 function drawCheckin() {
   const scale = (k, labels) => `<div class="grid3" style="grid-template-columns:repeat(5,1fr);gap:6px">${[1, 2, 3, 4, 5].map(v => `<button class="chip ${ck[k] === v ? 'on' : ''}" style="justify-content:center;flex-direction:column;min-height:54px;padding:4px;border-radius:12px" data-ck="${k}" data-v="${v}"><b style="font-size:16px">${v}</b><span style="font-size:10px;font-weight:600">${labels[v - 1]}</span></button>`).join('')}</div>`;
   sheet(`<h2>${ck.type === 'cardio' ? 'Sesión de cardio' : '¿Cómo llegas hoy?'}</h2><p class="note" style="margin:-2px 0 12px">${esc(phrase('start', Date.now() / 864e5 | 0))}</p>
-  <div class="seg" style="margin-bottom:14px">${[['casa', 'home', 'Cueva'], ['gym', 'barbell', 'Gimnasio']].map(([v, i, l]) => `<button class="${ck.place === v ? 'on' : ''}" data-ck="place" data-v="${v}" style="display:flex;align-items:center;justify-content:center;gap:6px">${ti(i, 18)}${l}</button>`).join('')}</div>
+  <div class="seg" style="margin-bottom:14px">${[['casa', 'home', 'En casa'], ['gym', 'barbell', 'Gimnasio']].map(([v, i, l]) => `<button class="${ck.place === v ? 'on' : ''}" data-ck="place" data-v="${v}" style="display:flex;align-items:center;justify-content:center;gap:6px">${ti(i, 18)}${l}</button>`).join('')}</div>
   ${ck.place === 'casa' && ck.type !== 'cardio' ? `<label class="f"><span>Sesión de hoy</span><div class="seg">${G.CUEVA_ORDER.map(d => `<button class="${ck.day === d ? 'on' : ''}" data-ck="day" data-v="${d}">${G.CUEVA_DAYS[d].name.split(' ')[0]}</button>`).join('')}</div>${ck.day === G.cuevaNext(S.sessions) ? '<p class="note" style="margin:6px 0 0">Te toca esta según la rotación.</p>' : ''}</label>` : ''}
   <label class="f"><span>Tiempo disponible</span><div class="seg">${[20, 30, 45, 60].map(m => `<button class="${ck.minutes === m ? 'on' : ''}" data-ck="minutes" data-v="${m}">${m} min</button>`).join('')}</div></label>
   <label class="f"><span>Nivel de energía</span>${scale('energy', ['Agotado', 'Bajo', 'Normal', 'Bueno', 'Genial'])}</label>
@@ -399,7 +399,7 @@ function drawPlan() {
   const sp = p.split;
   const tot = sp.warm + (p.exercises.length ? sp.strength : 0) + sp.cardio + sp.cool;
   const fin = p.place === 'casa' && p.cardio.machine === 'finisher';
-  sheet(`<h2>${p.type === 'cardio' ? 'Cardio' : p.place === 'casa' ? 'Cueva · ' + esc(p.dayName) : 'Gimnasio'} · ${p.minutes} min</h2>
+  sheet(`<h2>${p.type === 'cardio' ? 'Cardio' : p.place === 'casa' ? 'En casa · ' + esc(p.dayName) : 'Gimnasio'} · ${p.minutes} min</h2>
   <div class="row wrap" style="gap:6px;margin-bottom:12px"><span class="pill l">${esc(p.phaseName)}</span><span class="pill ${p.readiness.level === 'baja' ? 'r' : p.readiness.level === 'alta' ? 'l' : ''}">Preparación ${p.readiness.level}</span><span class="pill">Fatiga ${p.fatigue}</span></div>
   ${p.msgs.map(m => `<div class="card" style="background:#241d0c;border-color:#4a3a12;padding:12px;font-size:14px;display:flex;gap:10px"><span class="amb" style="flex:none;width:20px">${I.alert}</span><span>${esc(m)}</span></div>`).join('')}
   <div style="display:flex;height:12px;border-radius:9px;overflow:hidden;gap:2px;margin:6px 0 8px">${[['warm', '#5ac8fa'], ['strength', 'var(--lime)'], ['cardio', '#ffb627'], ['cool', '#9b9ba2']].filter(([k]) => k !== 'strength' || p.exercises.length).map(([k, c]) => `<i style="flex:${sp[k]};background:${c}"></i>`).join('')}</div>
@@ -745,7 +745,7 @@ function vHistory() {
   <div class="note" style="margin-top:10px">${inMonth.length} entrenamientos · ${Math.round(inMonth.reduce((a, s) => a + s.dur, 0))} min este mes</div></section>
   <section class="card"><h3>Sesiones del mes</h3>${inMonth.length ? `<div class="list">${inMonth.map(sessRow).join('')}</div>` : '<div class="empty">Sin entrenamientos este mes.</div>'}</section>`;
 }
-const sessName = s => s.type === 'cardio' ? 'Cardio' : s.type === 'casa' ? (G.CUEVA_DAYS[s.day] ? 'Cueva · ' + G.CUEVA_DAYS[s.day].name : 'Cueva') : 'Gimnasio';
+const sessName = s => s.type === 'cardio' ? 'Cardio' : s.type === 'casa' ? (G.CUEVA_DAYS[s.day] ? 'En casa · ' + G.CUEVA_DAYS[s.day].name : 'En casa') : 'Gimnasio';
 const sessRow = s => `<button class="row between" style="width:100%;text-align:left" data-act="sess" data-id="${s.id}"><div><b style="font-size:14px;text-transform:capitalize">${fdate(s.date, {weekday:'long', day:'numeric', month:'short'})}</b><div class="note">${sessName(s)} · ${Math.round(s.dur)} min · ${s.exercises.filter(e => !e.skipped).length} ejercicios${s.cardio ? ' · cardio ' + s.cardio.min + '′' : ''}${s.rpe ? ' · esfuerzo ' + s.rpe : ''}</div></div>${I.chev.replace('<svg', '<svg width="18" height="18"')}</button>`;
 function sessSheet(id) {
   const s = S.sessions.find(x => x.id === id); if (!s) return;
